@@ -1,0 +1,51 @@
+from decimal import Decimal
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field, PostgresDsn, SecretStr, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    """Application settings loaded and validated from environment variables / .env at boot."""
+
+    model_config = SettingsConfigDict(
+        env_file=(BACKEND_DIR / ".env", BACKEND_DIR.parent / ".env"),
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+    APP_NAME: str = "ClearClaim AI"
+    ENVIRONMENT: Literal["development", "staging", "production"] = "development"
+
+    DATABASE_URL: PostgresDsn = Field(
+        ...,
+        description="PostgreSQL connection string (e.g. postgresql+asyncpg://user:pass@localhost:5432/clearclaim)",
+    )
+    OPENAI_API_KEY: SecretStr = Field(..., description="OpenAI API key")
+
+    HITL_REVIEW_LIMIT: Decimal = Field(
+        default=Decimal("2500.00"),
+        gt=Decimal("0"),
+        description="Payout threshold in USD above which claims pause for Senior Auditor review.",
+    )
+
+    @field_validator("OPENAI_API_KEY")
+    @classmethod
+    def validate_openai_key(cls, value: SecretStr) -> SecretStr:
+        if not value.get_secret_value().strip():
+            raise ValueError("OPENAI_API_KEY cannot be blank.")
+        return value
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """Return cached application settings, validating .env on first load."""
+    return Settings()
+
+
+settings = get_settings()
