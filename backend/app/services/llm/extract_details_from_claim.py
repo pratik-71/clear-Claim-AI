@@ -2,7 +2,7 @@ from openai import APIConnectionError, APITimeoutError, AsyncOpenAI, RateLimitEr
 from pydantic import ValidationError
 
 from app.core.config import settings
-from app.schemas.claim import ExtractedClaimPacket
+from app.schemas.llm_schemas.claim_extract_schema import ExtractedClaimPacket
 
 DEFAULT_EXTRACTION_MODEL = "gpt-4o-mini"
 
