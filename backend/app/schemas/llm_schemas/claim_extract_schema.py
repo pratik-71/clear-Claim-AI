@@ -1,3 +1,10 @@
+"""
+What this file does: Defines the exact data shape and validation rules for an extracted hospital claim.
+Where data comes from: Raw bill text extracted by OpenAI (`extract_details_from_claim.py`) or form input.
+What we do: Enforces valid dates, positive dollar amounts, and 5-character CPT codes.
+What we pass next: Passes a clean `ExtractedClaimPacket` to `payout_and_rules/` for math and rule checks.
+"""
+
 import re
 from datetime import date
 from decimal import Decimal

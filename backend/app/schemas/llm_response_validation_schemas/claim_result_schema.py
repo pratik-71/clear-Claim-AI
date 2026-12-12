@@ -1,3 +1,10 @@
+"""
+What this file does: Defines and validates the final claim payout result before sending it out.
+Where data comes from: Built by Python rules in `payout_and_rules/check_hard_policy_rules.py`.
+What we do: Checks money bounds (`starting_policy_share` and `insurance_pay` cannot exceed `total_user_bill`).
+What we pass next: Sends `ClaimPayoutResult` to FastAPI routes and on to the Next.js Decision screen.
+"""
+
 from decimal import Decimal
 from typing import Literal
 

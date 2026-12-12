@@ -1,3 +1,10 @@
+"""
+What this file does: Defines the data shape for a matching policy rule found in an uploaded rulebook PDF.
+Where data comes from: Policy PDF search / retrieval (`policy_id`, `page_number`, `section_title`, `rule_text`).
+What we do: Validates that every matched rule includes its source document and page number.
+What we pass next: Attaches `PolicyDataExtract` items onto `ClaimPayoutResult` as audit proof.
+"""
+
 from pydantic import BaseModel, ConfigDict, Field
 
 

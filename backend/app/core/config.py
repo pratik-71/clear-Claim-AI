@@ -1,3 +1,10 @@
+"""
+What this file does: Loads and checks all app settings and secret keys when the server boots.
+Where data comes from: Environment variables and the `.env` file.
+What we do: Validates `DATABASE_URL`, `OPENAI_API_KEY`, and `HITL_REVIEW_LIMIT` ($2,500.00 default).
+What we pass next: Exposes `settings` to the rest of the backend (API routes, LLM services, and rules).
+"""
+
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path

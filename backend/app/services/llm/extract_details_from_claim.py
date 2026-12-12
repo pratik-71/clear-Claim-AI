@@ -1,3 +1,10 @@
+"""
+What this file does: Uses OpenAI Structured Outputs to turn raw bill text into structured claim data.
+Where data comes from: Unstructured hospital bill text / notes submitted by the user.
+What we do: Strips empty input, calls OpenAI with `ExtractedClaimPacket`, and retries if validation fails.
+What we pass next: Returns a validated `ExtractedClaimPacket` to `payout_and_rules/` for calculations.
+"""
+
 from openai import APIConnectionError, APITimeoutError, AsyncOpenAI, RateLimitError
 from pydantic import ValidationError
 
