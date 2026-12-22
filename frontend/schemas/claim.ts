@@ -98,23 +98,31 @@ export const ClaimPayoutResultSchema = z
 export const ClaimStreamEventSchema = z.discriminatedUnion("step", [
   z.object({
     step: z.literal("started"),
-    claim_id: z.string().trim().min(1),
+    model_name: z.string().trim().min(1),
+    tier: z.enum(["fast_small", "smart_reasoning"]),
+    reason: z.string().trim().min(1),
+    ttft_ms: z.number().nonnegative(),
   }),
   z.object({
     step: z.literal("extracted"),
-    claim: ExtractedClaimPacketSchema,
+    claim_id: z.string().trim().min(1),
+    line_item_count: z.number().int().min(1),
   }),
   z.object({
     step: z.literal("math_done"),
-    claim_id: z.string().trim().min(1),
+    status: ClaimResultStatusSchema,
+    total_user_bill: z.string().trim().min(1),
+    insurance_pay: z.string().trim().min(1),
+    needs_human_review: z.boolean(),
   }),
   z.object({
-    step: z.literal("decision"),
+    step: z.literal("decision_card"),
+    total_duration_ms: z.number().nonnegative().optional(),
     result: ClaimPayoutResultSchema,
   }),
   z.object({
     step: z.literal("error"),
-    message: z.string().trim().min(1),
+    detail: z.string().trim().min(1),
   }),
 ]);
 
