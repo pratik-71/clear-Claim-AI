@@ -1,0 +1,1099 @@
+- id: GOLD-001
+  category: standard_approved
+  raw_bill_text: Member MEM-101, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '225.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '165.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-002
+  category: standard_approved
+  raw_bill_text: Member MEM-102, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '250.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '190.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-003
+  category: standard_approved
+  raw_bill_text: Member MEM-103, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '275.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '215.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-004
+  category: standard_approved
+  raw_bill_text: Member MEM-104, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '300.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '240.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-005
+  category: standard_approved
+  raw_bill_text: Member MEM-105, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '325.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '265.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-006
+  category: standard_approved
+  raw_bill_text: Member MEM-106, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '350.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '290.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-007
+  category: standard_approved
+  raw_bill_text: Member MEM-107, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '375.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '315.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-008
+  category: standard_approved
+  raw_bill_text: Member MEM-108, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '400.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '340.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-009
+  category: standard_approved
+  raw_bill_text: Member MEM-109, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '425.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '365.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-010
+  category: standard_approved
+  raw_bill_text: Member MEM-110, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '450.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '390.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-011
+  category: standard_approved
+  raw_bill_text: Member MEM-111, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '475.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '415.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-012
+  category: standard_approved
+  raw_bill_text: Member MEM-112, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '500.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '440.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-013
+  category: standard_approved
+  raw_bill_text: Member MEM-113, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '525.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '465.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-014
+  category: standard_approved
+  raw_bill_text: Member MEM-114, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '550.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '490.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-015
+  category: standard_approved
+  raw_bill_text: Member MEM-115, CPT 99214 outpatient visit on 2026-06-15, billed
+    \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient clinic visit
+    service_date: '2026-06-15'
+    units: 1
+    billed_amount: '575.00'
+  remaining_starting_policy_share: '40.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '515.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 4: CPT 99214 Outpatient Visit covered up to
+    \,500 after \ share and \ visit fee.'
+- id: GOLD-016
+  category: exact_2500_boundary
+  raw_bill_text: Member MEM-216, CPT 73721 imaging MRI on 2026-05-10, billed \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '73721'
+    description: Knee MRI
+    service_date: '2026-05-10'
+    units: 1
+    billed_amount: '2550.00'
+  remaining_starting_policy_share: '30.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '2500.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 14: Claims up to and including \,500.00 are
+    eligible for auto-approval.'
+- id: GOLD-017
+  category: exact_2500_boundary
+  raw_bill_text: Member MEM-217, CPT 73721 imaging MRI on 2026-05-10, billed \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '73721'
+    description: Knee MRI
+    service_date: '2026-05-10'
+    units: 1
+    billed_amount: '2550.00'
+  remaining_starting_policy_share: '30.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '2500.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 14: Claims up to and including \,500.00 are
+    eligible for auto-approval.'
+- id: GOLD-018
+  category: exact_2500_boundary
+  raw_bill_text: Member MEM-218, CPT 73721 imaging MRI on 2026-05-10, billed \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '73721'
+    description: Knee MRI
+    service_date: '2026-05-10'
+    units: 1
+    billed_amount: '2550.00'
+  remaining_starting_policy_share: '30.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '2500.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 14: Claims up to and including \,500.00 are
+    eligible for auto-approval.'
+- id: GOLD-019
+  category: exact_2500_boundary
+  raw_bill_text: Member MEM-219, CPT 73721 imaging MRI on 2026-05-10, billed \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '73721'
+    description: Knee MRI
+    service_date: '2026-05-10'
+    units: 1
+    billed_amount: '2550.00'
+  remaining_starting_policy_share: '30.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '2500.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 14: Claims up to and including \,500.00 are
+    eligible for auto-approval.'
+- id: GOLD-020
+  category: exact_2500_boundary
+  raw_bill_text: Member MEM-220, CPT 73721 imaging MRI on 2026-05-10, billed \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '73721'
+    description: Knee MRI
+    service_date: '2026-05-10'
+    units: 1
+    billed_amount: '2550.00'
+  remaining_starting_policy_share: '30.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '2500.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 14: Claims up to and including \,500.00 are
+    eligible for auto-approval.'
+- id: GOLD-021
+  category: exact_2500_boundary
+  raw_bill_text: Member MEM-221, CPT 73721 imaging MRI on 2026-05-10, billed \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '73721'
+    description: Knee MRI
+    service_date: '2026-05-10'
+    units: 1
+    billed_amount: '2550.00'
+  remaining_starting_policy_share: '30.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '2500.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 14: Claims up to and including \,500.00 are
+    eligible for auto-approval.'
+- id: GOLD-022
+  category: exact_2500_boundary
+  raw_bill_text: Member MEM-222, CPT 73721 imaging MRI on 2026-05-10, billed \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '73721'
+    description: Knee MRI
+    service_date: '2026-05-10'
+    units: 1
+    billed_amount: '2550.00'
+  remaining_starting_policy_share: '30.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '2500.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 14: Claims up to and including \,500.00 are
+    eligible for auto-approval.'
+- id: GOLD-023
+  category: over_2500_hitl
+  raw_bill_text: Member MEM-323, CPT 99285 emergency visit on 2026-04-12, billed \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99285'
+    description: Emergency dept visit
+    service_date: '2026-04-12'
+    units: 1
+    billed_amount: '2700.00'
+  remaining_starting_policy_share: '50.00'
+  visit_fee: '0.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: needs_human_review
+  expected_insurance_pay: '2650.00'
+  expected_needs_human_review: true
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 2: Payouts strictly above \,500.00 require
+    Senior Auditor review.'
+- id: GOLD-024
+  category: over_2500_hitl
+  raw_bill_text: Member MEM-324, CPT 99285 emergency visit on 2026-04-12, billed \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99285'
+    description: Emergency dept visit
+    service_date: '2026-04-12'
+    units: 1
+    billed_amount: '2800.00'
+  remaining_starting_policy_share: '50.00'
+  visit_fee: '0.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: needs_human_review
+  expected_insurance_pay: '2750.00'
+  expected_needs_human_review: true
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 2: Payouts strictly above \,500.00 require
+    Senior Auditor review.'
+- id: GOLD-025
+  category: over_2500_hitl
+  raw_bill_text: Member MEM-325, CPT 99285 emergency visit on 2026-04-12, billed \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99285'
+    description: Emergency dept visit
+    service_date: '2026-04-12'
+    units: 1
+    billed_amount: '2900.00'
+  remaining_starting_policy_share: '50.00'
+  visit_fee: '0.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: needs_human_review
+  expected_insurance_pay: '2850.00'
+  expected_needs_human_review: true
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 2: Payouts strictly above \,500.00 require
+    Senior Auditor review.'
+- id: GOLD-026
+  category: over_2500_hitl
+  raw_bill_text: Member MEM-326, CPT 99285 emergency visit on 2026-04-12, billed \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99285'
+    description: Emergency dept visit
+    service_date: '2026-04-12'
+    units: 1
+    billed_amount: '3000.00'
+  remaining_starting_policy_share: '50.00'
+  visit_fee: '0.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: needs_human_review
+  expected_insurance_pay: '2950.00'
+  expected_needs_human_review: true
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 2: Payouts strictly above \,500.00 require
+    Senior Auditor review.'
+- id: GOLD-027
+  category: over_2500_hitl
+  raw_bill_text: Member MEM-327, CPT 99285 emergency visit on 2026-04-12, billed \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99285'
+    description: Emergency dept visit
+    service_date: '2026-04-12'
+    units: 1
+    billed_amount: '3100.00'
+  remaining_starting_policy_share: '50.00'
+  visit_fee: '0.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: needs_human_review
+  expected_insurance_pay: '3050.00'
+  expected_needs_human_review: true
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 2: Payouts strictly above \,500.00 require
+    Senior Auditor review.'
+- id: GOLD-028
+  category: over_2500_hitl
+  raw_bill_text: Member MEM-328, CPT 99285 emergency visit on 2026-04-12, billed \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99285'
+    description: Emergency dept visit
+    service_date: '2026-04-12'
+    units: 1
+    billed_amount: '3200.00'
+  remaining_starting_policy_share: '50.00'
+  visit_fee: '0.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: needs_human_review
+  expected_insurance_pay: '3150.00'
+  expected_needs_human_review: true
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 2: Payouts strictly above \,500.00 require
+    Senior Auditor review.'
+- id: GOLD-029
+  category: over_2500_hitl
+  raw_bill_text: Member MEM-329, CPT 99285 emergency visit on 2026-04-12, billed \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99285'
+    description: Emergency dept visit
+    service_date: '2026-04-12'
+    units: 1
+    billed_amount: '3300.00'
+  remaining_starting_policy_share: '50.00'
+  visit_fee: '0.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: needs_human_review
+  expected_insurance_pay: '3250.00'
+  expected_needs_human_review: true
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 2: Payouts strictly above \,500.00 require
+    Senior Auditor review.'
+- id: GOLD-030
+  category: over_2500_hitl
+  raw_bill_text: Member MEM-330, CPT 99285 emergency visit on 2026-04-12, billed \.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99285'
+    description: Emergency dept visit
+    service_date: '2026-04-12'
+    units: 1
+    billed_amount: '3400.00'
+  remaining_starting_policy_share: '50.00'
+  visit_fee: '0.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: needs_human_review
+  expected_insurance_pay: '3350.00'
+  expected_needs_human_review: true
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 2: Payouts strictly above \,500.00 require
+    Senior Auditor review.'
+- id: GOLD-031
+  category: expired_policy
+  raw_bill_text: Member MEM-431, CPT 99213 visit on 2026-02-01, billed \.00.
+  policy_effective_date: '2025-01-01'
+  policy_expiration_date: '2025-12-31'
+  line_items:
+  - cpt_code: '99213'
+    description: Clinic follow-up
+    service_date: '2026-02-01'
+    units: 1
+    billed_amount: '320.00'
+  remaining_starting_policy_share: '0.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: denied
+  expected_insurance_pay: '0.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2025 Page 1: Services outside active policy dates (2025-01-01
+    to 2025-12-31) are denied.'
+- id: GOLD-032
+  category: expired_policy
+  raw_bill_text: Member MEM-432, CPT 99213 visit on 2026-02-01, billed \.00.
+  policy_effective_date: '2025-01-01'
+  policy_expiration_date: '2025-12-31'
+  line_items:
+  - cpt_code: '99213'
+    description: Clinic follow-up
+    service_date: '2026-02-01'
+    units: 1
+    billed_amount: '320.00'
+  remaining_starting_policy_share: '0.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: denied
+  expected_insurance_pay: '0.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2025 Page 1: Services outside active policy dates (2025-01-01
+    to 2025-12-31) are denied.'
+- id: GOLD-033
+  category: expired_policy
+  raw_bill_text: Member MEM-433, CPT 99213 visit on 2026-02-01, billed \.00.
+  policy_effective_date: '2025-01-01'
+  policy_expiration_date: '2025-12-31'
+  line_items:
+  - cpt_code: '99213'
+    description: Clinic follow-up
+    service_date: '2026-02-01'
+    units: 1
+    billed_amount: '320.00'
+  remaining_starting_policy_share: '0.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: denied
+  expected_insurance_pay: '0.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2025 Page 1: Services outside active policy dates (2025-01-01
+    to 2025-12-31) are denied.'
+- id: GOLD-034
+  category: expired_policy
+  raw_bill_text: Member MEM-434, CPT 99213 visit on 2026-02-01, billed \.00.
+  policy_effective_date: '2025-01-01'
+  policy_expiration_date: '2025-12-31'
+  line_items:
+  - cpt_code: '99213'
+    description: Clinic follow-up
+    service_date: '2026-02-01'
+    units: 1
+    billed_amount: '320.00'
+  remaining_starting_policy_share: '0.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: denied
+  expected_insurance_pay: '0.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2025 Page 1: Services outside active policy dates (2025-01-01
+    to 2025-12-31) are denied.'
+- id: GOLD-035
+  category: expired_policy
+  raw_bill_text: Member MEM-435, CPT 99213 visit on 2026-02-01, billed \.00.
+  policy_effective_date: '2025-01-01'
+  policy_expiration_date: '2025-12-31'
+  line_items:
+  - cpt_code: '99213'
+    description: Clinic follow-up
+    service_date: '2026-02-01'
+    units: 1
+    billed_amount: '320.00'
+  remaining_starting_policy_share: '0.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: denied
+  expected_insurance_pay: '0.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2025 Page 1: Services outside active policy dates (2025-01-01
+    to 2025-12-31) are denied.'
+- id: GOLD-036
+  category: expired_policy
+  raw_bill_text: Member MEM-436, CPT 99213 visit on 2026-02-01, billed \.00.
+  policy_effective_date: '2025-01-01'
+  policy_expiration_date: '2025-12-31'
+  line_items:
+  - cpt_code: '99213'
+    description: Clinic follow-up
+    service_date: '2026-02-01'
+    units: 1
+    billed_amount: '320.00'
+  remaining_starting_policy_share: '0.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: denied
+  expected_insurance_pay: '0.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2025 Page 1: Services outside active policy dates (2025-01-01
+    to 2025-12-31) are denied.'
+- id: GOLD-037
+  category: duplicate_cpt
+  raw_bill_text: Member MEM-537, two CPT 70450 head CT lines on 2026-07-19, \.00 each.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '70450'
+    description: Head CT
+    service_date: '2026-07-19'
+    units: 1
+    billed_amount: '400.00'
+  - cpt_code: '70450'
+    description: Head CT duplicate
+    service_date: '2026-07-19'
+    units: 1
+    billed_amount: '400.00'
+  remaining_starting_policy_share: '100.00'
+  visit_fee: '25.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: needs_human_review
+  expected_insurance_pay: '675.00'
+  expected_needs_human_review: true
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 9: Duplicate CPT codes billed on the same
+    service date must be flagged for audit.'
+- id: GOLD-038
+  category: duplicate_cpt
+  raw_bill_text: Member MEM-538, two CPT 70450 head CT lines on 2026-07-19, \.00 each.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '70450'
+    description: Head CT
+    service_date: '2026-07-19'
+    units: 1
+    billed_amount: '400.00'
+  - cpt_code: '70450'
+    description: Head CT duplicate
+    service_date: '2026-07-19'
+    units: 1
+    billed_amount: '400.00'
+  remaining_starting_policy_share: '100.00'
+  visit_fee: '25.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: needs_human_review
+  expected_insurance_pay: '675.00'
+  expected_needs_human_review: true
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 9: Duplicate CPT codes billed on the same
+    service date must be flagged for audit.'
+- id: GOLD-039
+  category: duplicate_cpt
+  raw_bill_text: Member MEM-539, two CPT 70450 head CT lines on 2026-07-19, \.00 each.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '70450'
+    description: Head CT
+    service_date: '2026-07-19'
+    units: 1
+    billed_amount: '400.00'
+  - cpt_code: '70450'
+    description: Head CT duplicate
+    service_date: '2026-07-19'
+    units: 1
+    billed_amount: '400.00'
+  remaining_starting_policy_share: '100.00'
+  visit_fee: '25.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: needs_human_review
+  expected_insurance_pay: '675.00'
+  expected_needs_human_review: true
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 9: Duplicate CPT codes billed on the same
+    service date must be flagged for audit.'
+- id: GOLD-040
+  category: duplicate_cpt
+  raw_bill_text: Member MEM-540, two CPT 70450 head CT lines on 2026-07-19, \.00 each.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '70450'
+    description: Head CT
+    service_date: '2026-07-19'
+    units: 1
+    billed_amount: '400.00'
+  - cpt_code: '70450'
+    description: Head CT duplicate
+    service_date: '2026-07-19'
+    units: 1
+    billed_amount: '400.00'
+  remaining_starting_policy_share: '100.00'
+  visit_fee: '25.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: needs_human_review
+  expected_insurance_pay: '675.00'
+  expected_needs_human_review: true
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 9: Duplicate CPT codes billed on the same
+    service date must be flagged for audit.'
+- id: GOLD-041
+  category: duplicate_cpt
+  raw_bill_text: Member MEM-541, two CPT 70450 head CT lines on 2026-07-19, \.00 each.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '70450'
+    description: Head CT
+    service_date: '2026-07-19'
+    units: 1
+    billed_amount: '400.00'
+  - cpt_code: '70450'
+    description: Head CT duplicate
+    service_date: '2026-07-19'
+    units: 1
+    billed_amount: '400.00'
+  remaining_starting_policy_share: '100.00'
+  visit_fee: '25.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: needs_human_review
+  expected_insurance_pay: '675.00'
+  expected_needs_human_review: true
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 9: Duplicate CPT codes billed on the same
+    service date must be flagged for audit.'
+- id: GOLD-042
+  category: duplicate_cpt
+  raw_bill_text: Member MEM-542, two CPT 70450 head CT lines on 2026-07-19, \.00 each.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '70450'
+    description: Head CT
+    service_date: '2026-07-19'
+    units: 1
+    billed_amount: '400.00'
+  - cpt_code: '70450'
+    description: Head CT duplicate
+    service_date: '2026-07-19'
+    units: 1
+    billed_amount: '400.00'
+  remaining_starting_policy_share: '100.00'
+  visit_fee: '25.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: needs_human_review
+  expected_insurance_pay: '675.00'
+  expected_needs_human_review: true
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 9: Duplicate CPT codes billed on the same
+    service date must be flagged for audit.'
+- id: GOLD-043
+  category: appeal_dispute
+  raw_bill_text: Appeal reconsideration after prior denial for Member MEM-643, CPT
+    73721, \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '73721'
+    description: Knee MRI appeal
+    service_date: '2026-08-05'
+    units: 1
+    billed_amount: '1200.00'
+  remaining_starting_policy_share: '100.00'
+  visit_fee: '25.00'
+  remaining_policy_limit: null
+  is_appeal: true
+  expected_status: needs_human_review
+  expected_insurance_pay: '1075.00'
+  expected_needs_human_review: true
+  expected_router_tier: smart_reasoning
+  source_policy_context: 'POL-2026 Page 18: All appeals and prior denial reconsiderations
+    require Senior Auditor review.'
+- id: GOLD-044
+  category: appeal_dispute
+  raw_bill_text: Appeal reconsideration after prior denial for Member MEM-644, CPT
+    73721, \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '73721'
+    description: Knee MRI appeal
+    service_date: '2026-08-05'
+    units: 1
+    billed_amount: '1200.00'
+  remaining_starting_policy_share: '100.00'
+  visit_fee: '25.00'
+  remaining_policy_limit: null
+  is_appeal: true
+  expected_status: needs_human_review
+  expected_insurance_pay: '1075.00'
+  expected_needs_human_review: true
+  expected_router_tier: smart_reasoning
+  source_policy_context: 'POL-2026 Page 18: All appeals and prior denial reconsiderations
+    require Senior Auditor review.'
+- id: GOLD-045
+  category: appeal_dispute
+  raw_bill_text: Appeal reconsideration after prior denial for Member MEM-645, CPT
+    73721, \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '73721'
+    description: Knee MRI appeal
+    service_date: '2026-08-05'
+    units: 1
+    billed_amount: '1200.00'
+  remaining_starting_policy_share: '100.00'
+  visit_fee: '25.00'
+  remaining_policy_limit: null
+  is_appeal: true
+  expected_status: needs_human_review
+  expected_insurance_pay: '1075.00'
+  expected_needs_human_review: true
+  expected_router_tier: smart_reasoning
+  source_policy_context: 'POL-2026 Page 18: All appeals and prior denial reconsiderations
+    require Senior Auditor review.'
+- id: GOLD-046
+  category: appeal_dispute
+  raw_bill_text: Appeal reconsideration after prior denial for Member MEM-646, CPT
+    73721, \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '73721'
+    description: Knee MRI appeal
+    service_date: '2026-08-05'
+    units: 1
+    billed_amount: '1200.00'
+  remaining_starting_policy_share: '100.00'
+  visit_fee: '25.00'
+  remaining_policy_limit: null
+  is_appeal: true
+  expected_status: needs_human_review
+  expected_insurance_pay: '1075.00'
+  expected_needs_human_review: true
+  expected_router_tier: smart_reasoning
+  source_policy_context: 'POL-2026 Page 18: All appeals and prior denial reconsiderations
+    require Senior Auditor review.'
+- id: GOLD-047
+  category: annual_cap
+  raw_bill_text: Member MEM-747, CPT 99214 visit on 2026-09-01, billed \.00, cap \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient visit
+    service_date: '2026-09-01'
+    units: 1
+    billed_amount: '900.00'
+  remaining_starting_policy_share: '0.00'
+  visit_fee: '0.00'
+  remaining_policy_limit: '500.00'
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '500.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 3: Payouts cannot exceed remaining annual
+    policy limit.'
+- id: GOLD-048
+  category: annual_cap
+  raw_bill_text: Member MEM-748, CPT 99214 visit on 2026-09-01, billed \.00, cap \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99214'
+    description: Outpatient visit
+    service_date: '2026-09-01'
+    units: 1
+    billed_amount: '900.00'
+  remaining_starting_policy_share: '0.00'
+  visit_fee: '0.00'
+  remaining_policy_limit: '500.00'
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '500.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 3: Payouts cannot exceed remaining annual
+    policy limit.'
+- id: GOLD-049
+  category: below_starting_share
+  raw_bill_text: Member MEM-849, CPT 99213 visit on 2026-10-01, billed \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99213'
+    description: Office visit
+    service_date: '2026-10-01'
+    units: 1
+    billed_amount: '120.00'
+  remaining_starting_policy_share: '500.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '0.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 3: Insurance pays \.00 until starting policy
+    share is met.'
+- id: GOLD-050
+  category: below_starting_share
+  raw_bill_text: Member MEM-850, CPT 99213 visit on 2026-10-01, billed \.00.
+  policy_effective_date: '2026-01-01'
+  policy_expiration_date: '2026-12-31'
+  line_items:
+  - cpt_code: '99213'
+    description: Office visit
+    service_date: '2026-10-01'
+    units: 1
+    billed_amount: '120.00'
+  remaining_starting_policy_share: '500.00'
+  visit_fee: '20.00'
+  remaining_policy_limit: null
+  is_appeal: false
+  expected_status: approved
+  expected_insurance_pay: '0.00'
+  expected_needs_human_review: false
+  expected_router_tier: fast_small
+  source_policy_context: 'POL-2026 Page 3: Insurance pays \.00 until starting policy
+    share is met.'

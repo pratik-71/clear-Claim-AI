@@ -136,12 +136,12 @@
     <div class="header-inner">
       <div>
         <h1>ClearClaim AI — Terms &amp; Concepts Glossary</h1>
-        <div class="subtitle">Updated through Phase 9 (Done) · Simple English reference</div>
+        <div class="subtitle">Updated through Phase 10 (Done — Week 2 Complete!) · Simple English reference</div>
       </div>
       <div class="controls">
-        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, HNSW, Langfuse)..." />
+        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, HNSW, Promptfoo)..." />
         <select id="phaseFilter">
-          <option value="all">All Phases (1–9)</option>
+          <option value="all">All Phases (1–10)</option>
           <option value="1">Phase 1 — Setup &amp; Config</option>
           <option value="2">Phase 2 — Data Shapes (Pydantic + Zod)</option>
           <option value="3">Phase 3 — Exact Money &amp; Rules</option>
@@ -151,6 +151,7 @@
           <option value="7">Phase 7 — Chunking &amp; Dual Search DB</option>
           <option value="8">Phase 8 — Hybrid Search &amp; Rerank</option>
           <option value="9">Phase 9 — Langfuse Tracing &amp; Prompts</option>
+          <option value="10">Phase 10 — Promptfoo &amp; CI Quality Gate</option>
         </select>
       </div>
     </div>
@@ -470,6 +471,36 @@
             <td>Labeling every AI run with a prompt version (<code>claim-bill-extractor v1</code>) backed up in code.</td>
             <td>Lets you compare whether a new prompt improved accuracy or increased cost/errors.</td>
             <td><code>langfuse_tracer.py</code> (Done)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="10">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 10 — Automated Quality Testing with Promptfoo</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">Golden Dataset (10.1)</td>
+            <td>A fixed list of 50 real-style test claims (easy visits, messy limits, expired dates, duplicates, appeals) with expected answers.</td>
+            <td>Stops regressions—so fixing 1 prompt issue doesn't silently break 3 older cases.</td>
+            <td><code>backend/evals/golden_claims.yaml</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Promptfoo &amp; Faithfulness (10.2)</td>
+            <td>Automated AI grading tool that checks exact answers plus <strong>faithfulness</strong> (&gt;90% grounded in the retrieved PDF text).</td>
+            <td>Catches hallucinations where the AI invents a rule that isn't actually in the policy PDF.</td>
+            <td><code>backend/evals/promptfooconfig.yaml</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">CI Quality Gate (10.3)</td>
+            <td>An automatic GitHub Actions check that blocks merging if pass rate drops below 90% or any money math fails.</td>
+            <td>Turns AI quality into an automatic safety rule before every release.</td>
+            <td><code>.github/workflows/ci-evals.yml</code>, <code>run_golden_eval.py</code> (Done)</td>
           </tr>
         </tbody>
       </table>

@@ -1,0 +1,34 @@
+name: ClearClaim AI Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests-and-evals:
+    runs-on: ubuntu-latest
+    working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit and integration tests
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/test_db
+          OPENAI_API_KEY: sk-test-ci-offline
+        run: pytest -v
+
+      - name: Run 50-claim golden quality gate (>=90% pass, 0 math errors)
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/test_db
+          OPENAI_API_KEY: sk-test-ci-offline
+        run: python -m evals.run_golden_eval --min-pass-rate 0.90

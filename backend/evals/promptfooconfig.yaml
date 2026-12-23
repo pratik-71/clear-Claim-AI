@@ -1,0 +1,25 @@
+description: "ClearClaim AI — 50 Golden Claims Quality & Grounding Gate (Phase 10.2)"
+
+prompts:
+  - |
+    You are ClearClaim AI. Given the hospital bill and retrieved policy context below,
+    verify the CPT code, policy status, and grounded citation without inventing rules.
+    Policy Context: {{source_policy_context}}
+    Hospital Bill: {{raw_bill_text}}
+
+providers:
+  - id: openai:gpt-4o-mini
+    config:
+      temperature: 0
+
+tests: file://golden_claims.yaml
+
+defaultTest:
+  assert:
+    - type: is-valid-openai-tools-call
+      threshold: 0.90
+    - type: llm-rubric
+      value: >
+        The response must stay strictly faithful to the provided Policy Context,
+        cite the exact CPT code or policy rule, and never invent uncovered benefits.
+      threshold: 0.90
