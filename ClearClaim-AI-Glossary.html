@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearClaim AI — Learning Glossary (Phases 1–8)</title>
+  <style>
+    :root {
+      --bg: #f7fbfc;
+      --surface: #ffffff;
+      --aqua: #0891b2;
+      --aqua-soft: #ecfafc;
+      --border: #dfeef1;
+      --text: #0f2530;
+      --muted: #52707d;
+      --done: #0d9488;
+      --next: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 1.1rem; }
+    .subtitle { font-size: 0.85rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    input[type="search"], select {
+      border: 1px solid #bde0e6;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.86rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="search"] { width: 240px; }
+    main {
+      max-width: 1120px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      gap: 20px;
+    }
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 2px rgba(15, 37, 48, 0.04);
+    }
+    .phase-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .phase-title { margin: 0; font-size: 1rem; color: var(--text); }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+    .badge.next {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid #eef6f8;
+      vertical-align: top;
+    }
+    th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    .term {
+      font-weight: 700;
+      color: var(--aqua);
+      white-space: nowrap;
+    }
+    code {
+      background: var(--aqua-soft);
+      color: #0e7490;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+    }
+    .hidden { display: none !important; }
+    @media (max-width: 720px) {
+      .term { white-space: normal; }
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      td { padding: 6px 0; border: none; }
+      tr { border-bottom: 1px solid #eef6f8; padding: 8px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>ClearClaim AI — Terms &amp; Concepts Glossary</h1>
+        <div class="subtitle">Updated through Phase 7 (Done) + Phase 8 (Up Next) · Simple English reference</div>
+      </div>
+      <div class="controls">
+        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, HNSW, SSE)..." />
+        <select id="phaseFilter">
+          <option value="all">All Phases (1–8)</option>
+          <option value="1">Phase 1 — Setup &amp; Config</option>
+          <option value="2">Phase 2 — Data Shapes (Pydantic + Zod)</option>
+          <option value="3">Phase 3 — Exact Money &amp; Rules</option>
+          <option value="4">Phase 4 — Model Router &amp; SSE</option>
+          <option value="5">Phase 5 — Next.js Decision UI</option>
+          <option value="6">Phase 6 — Messy PDFs (Docling)</option>
+          <option value="7">Phase 7 — Chunking &amp; Dual Search DB</option>
+          <option value="8">Phase 8 — Hybrid Search &amp; Rerank (Next)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="glossary">
+    <section class="phase-card" data-phase="1">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 1 — Clean Project Setup, Config &amp; Database</h2>
+        <span class="badge">Done (1.1–1.3)</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">FastAPI</td>
+            <td>Python web framework for building fast, typed backend APIs.</td>
+            <td>Handles requests, validates JSON automatically, and supports async SSE streaming.</td>
+            <td><code>backend/app/main.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">pydantic-settings</td>
+            <td>Reads <code>.env</code> secrets (<code>OPENAI_API_KEY</code>, <code>DATABASE_URL</code>) and checks them at startup.</td>
+            <td>Fails immediately on boot if a required key is missing instead of crashing mid-request.</td>
+            <td><code>backend/app/core/config.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">Postgres + pgvector</td>
+            <td>PostgreSQL database with a plugin (<code>vector</code>) that stores and searches AI embeddings.</td>
+            <td>Keeps normal tables, keyword search, and AI vector search in one database.</td>
+            <td><code>docker-compose.yml</code>, <code>init.sql</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="2">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 2 — Strict Data Shapes (Pydantic + Zod)</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">Pydantic v2</td>
+            <td>Python blueprint that checks data types, date ranges, and money bounds.</td>
+            <td>Stops bad AI JSON or impossible numbers (like negative bills) before they enter business logic.</td>
+            <td><code>claim_extract_schema.py</code>, <code>claim_result_schema.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">Zod</td>
+            <td>TypeScript equivalent of Pydantic for the frontend browser.</td>
+            <td>Double-checks streamed backend data in Next.js before rendering the UI.</td>
+            <td><code>frontend/schemas/claim.ts</code></td>
+          </tr>
+          <tr>
+            <td class="term">CPT Code</td>
+            <td>5-character medical billing code (e.g. <code>99214</code> office visit, <code>73721</code> knee MRI).</td>
+            <td>Standardizes what medical service was performed so rules can match exact prices and limits.</td>
+            <td><code>claim_extract_schema.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">Structured Outputs</td>
+            <td>Forcing OpenAI to reply in an exact Pydantic JSON shape (with retries if invalid).</td>
+            <td>Prevents messy free-form text replies that break downstream Python code.</td>
+            <td><code>extract_details_from_claim.py</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="3">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 3 — Exact Money Math &amp; Policy Rules</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">Decimal (No AI Math)</td>
+            <td>Exact base-10 money math in Python instead of normal <code>float</code> numbers or AI math.</td>
+            <td><code>float</code> causes tiny rounding bugs (e.g. <code>0.1 + 0.2 = 0.30000000004</code>) and LLMs get multi-step math wrong.</td>
+            <td><code>calculate_claim_payout.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">Hard Policy Rules</td>
+            <td>Strict yes/no Python checks: active policy dates, duplicate CPT codes, and <code>$2,500</code> human-review limit.</td>
+            <td>Rules must be 100% predictable and auditable—never left to AI guessing.</td>
+            <td><code>check_hard_policy_rules.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">HITL ($2,500 Limit)</td>
+            <td>Human-In-The-Loop: pauses payouts over <code>$2,500</code> (or appeals/duplicates) for a Senior Auditor.</td>
+            <td>Protects against high-dollar mistakes while auto-approving safe routine claims.</td>
+            <td><code>check_hard_policy_rules.py</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="4">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 4 — Smart Model Choice &amp; Live Streaming (SSE)</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">Model Router</td>
+            <td>A fast Python "traffic cop" that sends simple bills to <code>gpt-4o-mini</code> and appeals/disputes/long text to <code>gpt-4o</code>.</td>
+            <td>Saves money and time on easy tasks while keeping high accuracy on hard appeals.</td>
+            <td><code>choose_openai_model.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">SSE (Server-Sent Events)</td>
+            <td>A one-way live stream from FastAPI to the browser over normal HTTP (<code>started → extracted → math_done → decision_card</code>).</td>
+            <td>Keeps users informed during multi-second AI calls and prevents browser timeouts.</td>
+            <td><code>backend/app/api/progress_loader.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">TTFT (Time-To-First-Token)</td>
+            <td>How many milliseconds it takes for the first live event to reach the user (target &lt; 500ms).</td>
+            <td>Measures how snappy the app feels when a user clicks Submit.</td>
+            <td><code>progress_loader.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">Timeouts &amp; Disconnect Cleanup</td>
+            <td><code>asyncio.wait_for</code> timer + checking if the user closed the browser tab.</td>
+            <td>Stops frozen AI calls and avoids wasting tokens/memory on closed tabs.</td>
+            <td><code>progress_loader.py</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="5">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 5 — Interactive Next.js Decision Screen</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">Stream Reader Hook</td>
+            <td>React hook that reads live SSE frames, checks each with Zod, and updates the progress bar.</td>
+            <td>Shows real-time progress instead of a blank loading spinner.</td>
+            <td><code>frontend/hooks/useClaimProgressStream.ts</code></td>
+          </tr>
+          <tr>
+            <td class="term">Generative UI (DecisionCard)</td>
+            <td>A structured React card with payout numbers, audit checks, and Approve / Deny / Escalate buttons.</td>
+            <td>Adjusters work faster and make fewer mistakes with cards/buttons than long walls of AI text.</td>
+            <td><code>frontend/components/DecisionCard.tsx</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="6">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 6 — Reading Messy Policy PDFs with Docling</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">Docling</td>
+            <td>IBM's open-source local Python library that reads PDFs into clean Markdown + JSON.</td>
+            <td>Keeps CPT table rows and columns intact instead of scrambling them into flat text.</td>
+            <td><code>backend/app/services/etl/docling_parser.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">Local OCR</td>
+            <td>Optical Character Recognition—reads letters/numbers from scanned image pages locally without an LLM.</td>
+            <td>Handles scanned PDFs for free without sending sensitive documents to a cloud OCR API.</td>
+            <td><code>docling_parser.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">Prior Auth</td>
+            <td>Prior Authorization—permission from the insurer <em>before</em> an expensive test/procedure (e.g. Knee MRI).</td>
+            <td>If a policy requires Prior Auth and it's missing, the claim must be flagged or denied.</td>
+            <td>Policy rules &amp; tables</td>
+          </tr>
+          <tr>
+            <td class="term">Markdown vs. JSON</td>
+            <td>Markdown = complete readable text + intact tables; JSON = structured index with exact <code>page_no</code> and <code>section_header</code>.</td>
+            <td>AI reads the Markdown cleanly; Python reads the JSON to attach exact page/section citations.</td>
+            <td><code>docling_parser.py</code>, <code>policy_tagger.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">SHA-256 Fingerprint</td>
+            <td>A unique hash of a PDF file's bytes saved in a manifest.</td>
+            <td>Skips unchanged PDFs on re-runs so we never pay twice to parse or embed the same file.</td>
+            <td><code>policy_tagger.py</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="7">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 7 — Smart Chunking &amp; Dual Search Tables</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">Parent-Child Chunking</td>
+            <td>Splits policies into small Child chunks (~250 tokens, embedded) linked to big Parent sections (~1,200 tokens, plain text).</td>
+            <td><strong>Search small</strong> (Child) for accuracy; <strong>read big</strong> (Parent) so the AI sees nearby <em>"Except when..."</em> rules.</td>
+            <td><code>backend/app/services/etl/chunker.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">Overlap &amp; Table Headers</td>
+            <td>Repeating ~40 tokens between chunks and repeating Markdown table headers if a table splits.</td>
+            <td>Prevents rules at chunk edges from being cut in half or losing column names.</td>
+            <td><code>chunker.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">SQLAlchemy + asyncpg</td>
+            <td><code>asyncpg</code> talks to Postgres asynchronously; SQLAlchemy lets us define Python table models and queries.</td>
+            <td>Clean, type-safe database access from async FastAPI without blocking.</td>
+            <td><code>backend/app/db/models.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">Alembic</td>
+            <td>"Git for your database"—tracks table/index changes in numbered migration files.</td>
+            <td>Safely updates Postgres tables across laptops, Docker, and production without wiping data.</td>
+            <td><code>backend/alembic/</code></td>
+          </tr>
+          <tr>
+            <td class="term">HNSW Index</td>
+            <td><strong>Hierarchical Navigable Small World</strong>—a fast multi-layer graph index for <code>pgvector</code> embeddings.</td>
+            <td>Finds closest meaning matches in milliseconds without scanning every row.</td>
+            <td><code>models.py</code>, <code>001_create_policy_tables.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">GIN + tsvector</td>
+            <td><strong>Generalized Inverted Index</strong> on Postgres <code>tsvector</code>—like a book's back-of-book word index.</td>
+            <td>Makes exact word and CPT code lookups (like <code>73721</code>) instant.</td>
+            <td><code>models.py</code>, <code>001_create_policy_tables.py</code></td>
+          </tr>
+          <tr>
+            <td class="term">Batch Embedder + Backoff</td>
+            <td>Sends Child chunks in batches (100 at a time) to <code>text-embedding-3-small</code> ($0.02 / 1M tokens) and pauses/retries on rate limits.</td>
+            <td>Much faster than 1-by-1 calls and won't crash if OpenAI returns a temporary <code>429</code> limit.</td>
+            <td><code>backend/app/services/etl/embedder.py</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="8">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 8 — Hybrid Search &amp; Reranking (Top-50 → Top-5)</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">Hybrid Search (8.1)</td>
+            <td>Runs <strong>Meaning Search</strong> (HNSW vector top 50) + <strong>Exact Word Search</strong> (GIN keyword top 50) at the same time.</td>
+            <td>Vector catches synonyms (<em>"knee scan"</em> → <em>"Knee MRI"</em>); keyword catches exact CPT codes (<code>73721</code>).</td>
+            <td><code>backend/app/services/retrieval/hybrid_search.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">RRF (8.2)<br><small style="font-weight:500;color:#52707d;">Reciprocal Rank Fusion</small></td>
+            <td>Combines HNSW (<code>vector_matches</code>) and GIN (<code>keyword_matches</code>) using only rank position: <code>1 / (60 + rank)</code>, adding scores if a chunk appears in both lists and removing duplicates.</td>
+            <td>HNSW scores (0–1 cosine similarity) and GIN scores (<code>ts_rank_cd</code>) use completely different number scales, so you can't add raw scores directly. RRF blends both lists fairly without fragile weights and pushes chunks found by <strong>both</strong> searches to the top.</td>
+            <td><code>backend/app/services/retrieval/rrf_merge.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Cross-Encoder Reranker (8.3)</td>
+            <td>Second-pass AI scorer that reads the question + each of the 50 RRF chunks side-by-side and picks the true top 5.</td>
+            <td>First-stage search (HNSW + GIN) is fast but noisy. Reranking removes weak matches so the final LLM gets only accurate rules and hallucinates less.</td>
+            <td><code>backend/app/services/retrieval/reranker.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Parent Lookup &amp; Citations (8.3)</td>
+            <td>Uses <code>parent_id</code> from the top 5 Child chunks to load their full Parent sections from <code>policy_parents</code> and format <code>Page X, Section Y</code> proof.</td>
+            <td>Gives the LLM all surrounding <em>"Except when..."</em> rules and gives the UI exact page citations.</td>
+            <td><code>backend/app/services/retrieval/reranker.py</code> (Done)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const searchBox = document.getElementById("searchBox");
+    const phaseFilter = document.getElementById("phaseFilter");
+    const cards = Array.from(document.querySelectorAll(".phase-card"));
+
+    function applyFilters() {
+      const query = searchBox.value.trim().toLowerCase();
+      const selectedPhase = phaseFilter.value;
+
+      cards.forEach((card) => {
+        const matchesPhase = selectedPhase === "all" || card.dataset.phase === selectedPhase;
+        if (!matchesPhase) {
+          card.classList.add("hidden");
+          return;
+        }
+
+        const rows = Array.from(card.querySelectorAll("tbody tr"));
+        let visibleRows = 0;
+        rows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          const match = !query || text.includes(query);
+          row.classList.toggle("hidden", !match);
+          if (match) visibleRows++;
+        });
+
+        card.classList.toggle("hidden", visibleRows === 0);
+      });
+    }
+
+    searchBox.addEventListener("input", applyFilters);
+    phaseFilter.addEventListener("change", applyFilters);
+  </script>
+</body>
+</html>
