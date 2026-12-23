@@ -41,6 +41,17 @@ class Settings(BaseSettings):
         description="Payout threshold in USD above which claims pause for Senior Auditor review.",
     )
 
+    LANGFUSE_PUBLIC_KEY: SecretStr | None = Field(
+        default=None, description="Optional Langfuse public key for AI tracing"
+    )
+    LANGFUSE_SECRET_KEY: SecretStr | None = Field(
+        default=None, description="Optional Langfuse secret key for AI tracing"
+    )
+    LANGFUSE_HOST: str = Field(
+        default="https://cloud.langfuse.com",
+        description="Langfuse server URL",
+    )
+
     @field_validator("OPENAI_API_KEY")
     @classmethod
     def validate_openai_key(cls, value: SecretStr) -> SecretStr:

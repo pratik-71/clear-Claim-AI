@@ -136,12 +136,12 @@
     <div class="header-inner">
       <div>
         <h1>ClearClaim AI — Terms &amp; Concepts Glossary</h1>
-        <div class="subtitle">Updated through Phase 7 (Done) + Phase 8 (Up Next) · Simple English reference</div>
+        <div class="subtitle">Updated through Phase 9 (Done) · Simple English reference</div>
       </div>
       <div class="controls">
-        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, HNSW, SSE)..." />
+        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, HNSW, Langfuse)..." />
         <select id="phaseFilter">
-          <option value="all">All Phases (1–8)</option>
+          <option value="all">All Phases (1–9)</option>
           <option value="1">Phase 1 — Setup &amp; Config</option>
           <option value="2">Phase 2 — Data Shapes (Pydantic + Zod)</option>
           <option value="3">Phase 3 — Exact Money &amp; Rules</option>
@@ -149,7 +149,8 @@
           <option value="5">Phase 5 — Next.js Decision UI</option>
           <option value="6">Phase 6 — Messy PDFs (Docling)</option>
           <option value="7">Phase 7 — Chunking &amp; Dual Search DB</option>
-          <option value="8">Phase 8 — Hybrid Search &amp; Rerank (Next)</option>
+          <option value="8">Phase 8 — Hybrid Search &amp; Rerank</option>
+          <option value="9">Phase 9 — Langfuse Tracing &amp; Prompts</option>
         </select>
       </div>
     </div>
@@ -439,6 +440,36 @@
             <td>Uses <code>parent_id</code> from the top 5 Child chunks to load their full Parent sections from <code>policy_parents</code> and format <code>Page X, Section Y</code> proof.</td>
             <td>Gives the LLM all surrounding <em>"Except when..."</em> rules and gives the UI exact page citations.</td>
             <td><code>backend/app/services/retrieval/reranker.py</code> (Done)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="9">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 9 — AI Tracing &amp; Monitoring with Langfuse</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">Langfuse (9.1)</td>
+            <td>An observability "flight recorder" built specifically for AI apps.</td>
+            <td>Normal server logs only show total time; Langfuse shows every AI step, input, output, latency, and dollar cost in one place.</td>
+            <td><code>backend/app/services/observability/langfuse_tracer.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Trace &amp; Spans (9.1)</td>
+            <td>A <strong>Trace</strong> is one full claim run; <strong>Spans</strong> are the child steps inside it (<code>model_router</code>, <code>llm_extraction</code>, <code>hard_rules_math</code>).</td>
+            <td>Lets you see in seconds <em>which</em> step broke or slowed down on a specific claim.</td>
+            <td><code>langfuse_tracer.py</code>, <code>progress_loader.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Prompt Versioning (9.2)</td>
+            <td>Labeling every AI run with a prompt version (<code>claim-bill-extractor v1</code>) backed up in code.</td>
+            <td>Lets you compare whether a new prompt improved accuracy or increased cost/errors.</td>
+            <td><code>langfuse_tracer.py</code> (Done)</td>
           </tr>
         </tbody>
       </table>

@@ -22,6 +22,10 @@ from app.services.llm.extract_details_from_claim import (
     ClaimBillExtractor,
     ClaimExtractionFailedError,
 )
+from app.services.observability.langfuse_tracer import (
+    CLAIM_EXTRACTION_PROMPT_V1,
+    ClaimTraceRecorder,
+)
 from app.services.payout_and_rules.check_hard_policy_rules import (
     evaluate_claim_with_hard_rules,
 )
@@ -79,6 +83,10 @@ async def adjudicate_claim_stream(
 ) -> StreamingResponse:
     """Stream live claim adjudication steps with timeouts, disconnect cleanup, and TTFT logging."""
     stream_start = time.perf_counter()
+    tracer = ClaimTraceRecorder(
+        trace_name="claim_adjudicate_stream",
+        metadata={"is_appeal": request.is_appeal, "has_complex_dispute": request.has_complex_dispute},
+    )
 
     async def event_generator() -> AsyncIterator[str]:
         try:
@@ -86,11 +94,15 @@ async def adjudicate_claim_stream(
                 logger.info("Client disconnected before stream started.")
                 return
 
-            model_decision = choose_openai_model_for_claim(
-                raw_user_bill_text=request.raw_user_bill_text,
-                is_appeal=request.is_appeal,
-                has_complex_dispute=request.has_complex_dispute,
-            )
+            with tracer.span("model_router") as router_meta:
+                model_decision = choose_openai_model_for_claim(
+                    raw_user_bill_text=request.raw_user_bill_text,
+                    is_appeal=request.is_appeal,
+                    has_complex_dispute=request.has_complex_dispute,
+                )
+                router_meta["model_name"] = model_decision.model_name
+                router_meta["tier"] = model_decision.tier
+
             ttft_ms = round((time.perf_counter() - stream_start) * 1000, 2)
             if ttft_ms > TARGET_TTFT_MS:
                 logger.warning("Stream TTFT %.2f ms exceeded %.0f ms target.", ttft_ms, TARGET_TTFT_MS)
@@ -109,14 +121,21 @@ async def adjudicate_claim_stream(
             )
 
             try:
-                extracted_claim = await asyncio.wait_for(
-                    extractor.extract_claim_from_text(
-                        request.raw_user_bill_text,
-                        is_appeal=request.is_appeal,
-                        has_complex_dispute=request.has_complex_dispute,
-                    ),
-                    timeout=extraction_timeout_seconds,
-                )
+                with tracer.span(
+                    "llm_extraction",
+                    prompt=CLAIM_EXTRACTION_PROMPT_V1,
+                    model_name=model_decision.model_name,
+                ) as extract_meta:
+                    extracted_claim = await asyncio.wait_for(
+                        extractor.extract_claim_from_text(
+                            request.raw_user_bill_text,
+                            is_appeal=request.is_appeal,
+                            has_complex_dispute=request.has_complex_dispute,
+                        ),
+                        timeout=extraction_timeout_seconds,
+                    )
+                    extract_meta["claim_id"] = extracted_claim.claim_id
+                    extract_meta["line_items"] = len(extracted_claim.line_items)
             except TimeoutError:
                 logger.warning(
                     "Claim extraction timed out after %.2fs.",
@@ -150,12 +169,15 @@ async def adjudicate_claim_stream(
                 },
             )
 
-            result = evaluate_claim_with_hard_rules(
-                extracted_claim=extracted_claim,
-                remaining_starting_policy_share=request.remaining_starting_policy_share,
-                visit_fee=request.visit_fee,
-                remaining_policy_limit=request.remaining_policy_limit,
-            )
+            with tracer.span("hard_rules_math") as math_meta:
+                result = evaluate_claim_with_hard_rules(
+                    extracted_claim=extracted_claim,
+                    remaining_starting_policy_share=request.remaining_starting_policy_share,
+                    visit_fee=request.visit_fee,
+                    remaining_policy_limit=request.remaining_policy_limit,
+                )
+                math_meta["status"] = result.status
+                math_meta["insurance_pay"] = str(result.insurance_pay)
 
             yield format_sse_event(
                 "math_done",
@@ -182,6 +204,8 @@ async def adjudicate_claim_stream(
         except asyncio.CancelledError:
             logger.info("Claim stream cancelled because client disconnected.")
             raise
+        finally:
+            tracer.flush()
 
     return StreamingResponse(
         event_generator(),
