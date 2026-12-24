@@ -8,5 +8,7 @@ alembic>=1.14.0
 pgvector>=0.3.6
 openai>=1.50.0
 langfuse>=2.50.0
+langgraph>=0.2.0
+langgraph-checkpoint-postgres>=2.0.0
 docling>=2.0.0
 pytest>=8.0.0

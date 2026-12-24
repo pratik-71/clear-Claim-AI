@@ -136,12 +136,12 @@
     <div class="header-inner">
       <div>
         <h1>ClearClaim AI — Terms &amp; Concepts Glossary</h1>
-        <div class="subtitle">Updated through Phase 10 (Done — Week 2 Complete!) · Simple English reference</div>
+        <div class="subtitle">Updated through Phase 11.1 (LangGraph) · Simple English reference</div>
       </div>
       <div class="controls">
-        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, HNSW, Promptfoo)..." />
+        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, HNSW, LangGraph)..." />
         <select id="phaseFilter">
-          <option value="all">All Phases (1–10)</option>
+          <option value="all">All Phases (1–11)</option>
           <option value="1">Phase 1 — Setup &amp; Config</option>
           <option value="2">Phase 2 — Data Shapes (Pydantic + Zod)</option>
           <option value="3">Phase 3 — Exact Money &amp; Rules</option>
@@ -152,6 +152,7 @@
           <option value="8">Phase 8 — Hybrid Search &amp; Rerank</option>
           <option value="9">Phase 9 — Langfuse Tracing &amp; Prompts</option>
           <option value="10">Phase 10 — Promptfoo &amp; CI Quality Gate</option>
+          <option value="11">Phase 11 — LangGraph Workflows</option>
         </select>
       </div>
     </div>
@@ -501,6 +502,36 @@
             <td>An automatic GitHub Actions check that blocks merging if pass rate drops below 90% or any money math fails.</td>
             <td>Turns AI quality into an automatic safety rule before every release.</td>
             <td><code>.github/workflows/ci-evals.yml</code>, <code>run_golden_eval.py</code> (Done)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="11">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 11 — Saveable Multi-Step Workflows with LangGraph</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">LangGraph &amp; Shared State (11.1)</td>
+            <td>Turns our pipeline into 6 named steps (<code>retrieve_clauses → extract_items → query_history → compute_payout → hitl_gate → finalize</code>) passing one shared <code>ClaimGraphState</code> folder.</td>
+            <td>Connects search, extraction, math, and human review into a clean graph that can pause, branch, and resume after crashes.</td>
+            <td><code>backend/app/agents/claim_graph.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Conditional Edges &amp; Retry Cap (11.2)</td>
+            <td>Python-controlled arrows (<code>route_after_extract</code>, <code>route_after_payout</code>) that cap extraction retries at <strong>3</strong> and send <code>&gt;$2,500</code> / appeals to <code>hitl_gate</code> while routine claims go straight to <code>finalize</code>.</td>
+            <td>Prevents infinite AI retry loops and guarantees compliance gates are enforced by deterministic code, not AI guesses.</td>
+            <td><code>backend/app/agents/claim_graph.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Checkpointer &amp; <code>thread_id</code> (11.3)</td>
+            <td>LangGraph's built-in <code>AsyncPostgresSaver</code> saves a snapshot of <code>ClaimGraphState</code> to Postgres after every step using <code>claim_id</code> as <code>thread_id</code>.</td>
+            <td>Lets workflows survive server crashes and pause for hours waiting on a Senior Auditor without re-running earlier steps.</td>
+            <td><code>backend/app/agents/claim_graph.py</code> (Done)</td>
           </tr>
         </tbody>
       </table>
