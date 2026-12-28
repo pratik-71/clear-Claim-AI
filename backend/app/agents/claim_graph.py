@@ -12,6 +12,7 @@ from typing import Any, Literal, TypedDict
 
 from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph import END, START, StateGraph
+from langgraph.types import Command, interrupt
 
 from app.core.config import settings
 
@@ -54,6 +55,8 @@ class ClaimGraphState(TypedDict, total=False):
     matched_policy_rules: list[PolicyDataExtract]
     payout_result: ClaimPayoutResult
     requires_human_approval: bool
+    human_decision: Literal["approved", "denied"] | None
+    auditor_id: str | None
     retry_count: int
     max_retries: int
     steps_completed: list[str]
@@ -230,11 +233,47 @@ def build_claim_graph(
         return "finalize"
 
     async def hitl_gate(state: ClaimGraphState) -> dict[str, Any]:
-        """Step 5: Flag whether a Senior Auditor must review before payout."""
+        """Step 5: Pause with LangGraph interrupt() when checkpointer is active, then apply human decision."""
         result = state["payout_result"]
         steps = [*state.get("steps_completed", []), "hitl_gate"]
+
+        if checkpointer is None:
+            return {
+                "requires_human_approval": result.needs_human_review,
+                "steps_completed": steps,
+            }
+
+        review_response = interrupt(
+            {
+                "claim_id": result.claim_id,
+                "status": result.status,
+                "total_user_bill": str(result.total_user_bill),
+                "insurance_pay": str(result.insurance_pay),
+                "checks_done": result.checks_done,
+            }
+        )
+
+        decision_str = str(review_response.get("decision", "denied")).lower()
+        auditor_id = str(review_response.get("auditor_id", "unknown_auditor"))
+        final_status: Literal["approved", "denied"] = (
+            "approved" if decision_str == "approved" else "denied"
+        )
+
+        updated_result = result.model_copy(
+            update={
+                "status": final_status,
+                "needs_human_review": False,
+                "checks_done": [
+                    *result.checks_done,
+                    f"Senior Auditor ({auditor_id}) decision: {final_status}.",
+                ],
+            }
+        )
         return {
-            "requires_human_approval": result.needs_human_review,
+            "payout_result": updated_result,
+            "human_decision": final_status,
+            "auditor_id": auditor_id,
+            "requires_human_approval": False,
             "steps_completed": steps,
         }
 

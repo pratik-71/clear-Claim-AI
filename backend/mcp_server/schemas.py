@@ -84,6 +84,8 @@ class DisburseClaimInput(BaseModel):
     claim_id: str = Field(..., min_length=1, max_length=64)
     member_id: str = Field(..., min_length=1, max_length=64)
     amount: Decimal = Field(..., gt=Decimal("0.00"), max_digits=12, decimal_places=2)
+    adjuster_id: str = Field(default="auto_system", min_length=1, max_length=64)
+    idempotency_key: str = Field(..., min_length=1, max_length=128)
     approved_by: str | None = Field(default=None, max_length=64)
 
 
@@ -92,5 +94,7 @@ class DisburseClaimOutput(BaseModel):
 
     claim_id: str
     disbursed_amount: Decimal
+    adjuster_id: str
+    idempotency_key: str
     status: str
     already_disbursed: bool = False

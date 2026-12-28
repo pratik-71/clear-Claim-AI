@@ -8,6 +8,7 @@ What we pass next: Serves API responses back to the Next.js frontend.
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.claim_audit import router as claim_audit_router
 from app.api.progress_loader import router as progress_loader_router
 from app.core.config import settings
 
@@ -20,3 +21,4 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(progress_loader_router)
+app.include_router(claim_audit_router)

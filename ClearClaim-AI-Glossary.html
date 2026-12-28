@@ -136,12 +136,12 @@
     <div class="header-inner">
       <div>
         <h1>ClearClaim AI — Terms &amp; Concepts Glossary</h1>
-        <div class="subtitle">Updated through Phase 13 (Safe Text-to-SQL) · Simple English reference</div>
+        <div class="subtitle">Updated through Phase 15 (Done — Week 3 Complete!) · Simple English reference</div>
       </div>
       <div class="controls">
-        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, sqlglot, mcp_readonly)..." />
+        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, Optimistic Locking, interrupt)..." />
         <select id="phaseFilter">
-          <option value="all">All Phases (1–13)</option>
+          <option value="all">All Phases (1–15)</option>
           <option value="1">Phase 1 — Setup &amp; Config</option>
           <option value="2">Phase 2 — Data Shapes (Pydantic + Zod)</option>
           <option value="3">Phase 3 — Exact Money &amp; Rules</option>
@@ -155,6 +155,8 @@
           <option value="11">Phase 11 — LangGraph Workflows</option>
           <option value="12">Phase 12 — FastMCP Tool Server</option>
           <option value="13">Phase 13 — Safe Text-to-SQL</option>
+          <option value="14">Phase 14 — HITL Pause &amp; Safe Payout</option>
+          <option value="15">Phase 15 — Auditor Review Screen &amp; Resume</option>
         </select>
       </div>
     </div>
@@ -588,6 +590,54 @@
             <td>If <code>sqlglot</code> or Postgres rejects a query (e.g. wrong column name), sends the exact error back to the AI to fix (max 3 tries).</td>
             <td>AI often misses an exact column name on try #1; seeing the real error fixes it automatically without infinite loops.</td>
             <td><code>safe_text_to_sql.py</code> (Done)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="14">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 14 — Human Approval Pause (HITL) &amp; Safe Payout</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">LangGraph <code>interrupt()</code> &amp; <code>Command(resume=...)</code> (14.1)</td>
+            <td>Freezes the workflow at <code>hitl_gate</code> when payout &gt; <code>$2,500</code> (or appeal/duplicate), saves state to Postgres, and resumes cleanly hours later when an auditor clicks Approve/Deny.</td>
+            <td>Frees up the server completely instead of holding an open HTTP connection while waiting for a human signature.</td>
+            <td><code>backend/app/agents/claim_graph.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Idempotency Key &amp; Audit Log (14.2)</td>
+            <td>A unique payment receipt key (<code>idempotency_key</code>) stored with a Postgres <code>UNIQUE</code> constraint plus an append-only <code>payout_audit_logs</code> table.</td>
+            <td>Slow networks or accidental double-clicks can never pay the same hospital claim twice, and every dollar is permanently auditable.</td>
+            <td><code>write_tools.py</code>, <code>003_create_payout_and_audit_tables.py</code> (Done)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="15">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 15 — Next.js Human Review Screen &amp; Resume Flow</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">Side-by-Side Auditor UI (15.1)</td>
+            <td>Next.js review screen (<code>/audit/[claimId]</code>) showing the extracted CPT bill, deductible snapshot, quoted policy pages, and Approve/Deny buttons together.</td>
+            <td>Lets Senior Auditors verify all proof in 1 minute instead of hunting through PDFs.</td>
+            <td><code>frontend/app/audit/[claimId]/page.tsx</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Optimistic Locking &amp; HTTP 409 (15.2)</td>
+            <td>Sending a <code>version</code> number with <code>POST /resume</code> so if another auditor already decided the claim, the stale request is blocked with <code>409 Conflict</code>.</td>
+            <td>Prevents two auditors working the same queue from double-editing or double-approving a claim.</td>
+            <td><code>backend/app/api/claim_audit.py</code> (Done)</td>
           </tr>
         </tbody>
       </table>

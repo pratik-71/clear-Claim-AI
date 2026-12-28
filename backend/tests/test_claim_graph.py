@@ -10,6 +10,7 @@ from decimal import Decimal
 
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import Command
 
 from app.agents.claim_graph import (
     build_claim_graph,
@@ -202,3 +203,41 @@ async def test_claim_graph_saves_checkpoint_snapshot_by_claim_thread_id() -> Non
     saved_snapshot = await compiled_graph.aget_state(thread_config)
     assert saved_snapshot.values["payout_result"].claim_id == "CLM-LG-101"
     assert saved_snapshot.values["steps_completed"][-1] == "finalize"
+
+
+@pytest.mark.anyio
+async def test_claim_graph_pauses_at_hitl_gate_with_interrupt_and_resumes() -> None:
+    checkpointer = InMemorySaver()
+    compiled_graph = build_claim_graph(
+        extractor=_FakeExtractor(_sample_packet(Decimal("2800.00"))),  # type: ignore[arg-type]
+        checkpointer=checkpointer,
+    )
+    thread_config = build_claim_thread_config("CLM-HITL-PAUSE-1")
+
+    paused_state = await compiled_graph.ainvoke(
+        {
+            "raw_user_bill_text": "Member MEM-101, CPT 73721 Knee MRI billed $2800.00.",
+            "policy_id": "POL-2026",
+        },
+        config=thread_config,
+    )
+
+    assert "__interrupt__" in paused_state
+    assert paused_state["payout_result"].status == "needs_human_review"
+
+    snapshot = await compiled_graph.aget_state(thread_config)
+    assert snapshot.next == ("hitl_gate",)
+
+    resumed_state = await compiled_graph.ainvoke(
+        Command(resume={"decision": "approved", "auditor_id": "auditor_jane"}),
+        config=thread_config,
+    )
+
+    assert resumed_state["human_decision"] == "approved"
+    assert resumed_state["auditor_id"] == "auditor_jane"
+    assert resumed_state["requires_human_approval"] is False
+    assert resumed_state["payout_result"].status == "approved"
+    assert resumed_state["steps_completed"][-1] == "finalize"
+    assert any(
+        "auditor_jane" in check for check in resumed_state["payout_result"].checks_done
+    )
