@@ -136,12 +136,12 @@
     <div class="header-inner">
       <div>
         <h1>ClearClaim AI — Terms &amp; Concepts Glossary</h1>
-        <div class="subtitle">Updated through Phase 11.1 (LangGraph) · Simple English reference</div>
+        <div class="subtitle">Updated through Phase 13 (Safe Text-to-SQL) · Simple English reference</div>
       </div>
       <div class="controls">
-        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, HNSW, LangGraph)..." />
+        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, sqlglot, mcp_readonly)..." />
         <select id="phaseFilter">
-          <option value="all">All Phases (1–11)</option>
+          <option value="all">All Phases (1–13)</option>
           <option value="1">Phase 1 — Setup &amp; Config</option>
           <option value="2">Phase 2 — Data Shapes (Pydantic + Zod)</option>
           <option value="3">Phase 3 — Exact Money &amp; Rules</option>
@@ -153,6 +153,8 @@
           <option value="9">Phase 9 — Langfuse Tracing &amp; Prompts</option>
           <option value="10">Phase 10 — Promptfoo &amp; CI Quality Gate</option>
           <option value="11">Phase 11 — LangGraph Workflows</option>
+          <option value="12">Phase 12 — FastMCP Tool Server</option>
+          <option value="13">Phase 13 — Safe Text-to-SQL</option>
         </select>
       </div>
     </div>
@@ -532,6 +534,60 @@
             <td>LangGraph's built-in <code>AsyncPostgresSaver</code> saves a snapshot of <code>ClaimGraphState</code> to Postgres after every step using <code>claim_id</code> as <code>thread_id</code>.</td>
             <td>Lets workflows survive server crashes and pause for hours waiting on a Senior Auditor without re-running earlier steps.</td>
             <td><code>backend/app/agents/claim_graph.py</code> (Done)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="12">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 12 — Custom Tool Server with FastMCP</h2>
+        <span class="badge next">In Progress (12.1–12.2 Done)</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">FastMCP / MCP Server (12.1)</td>
+            <td>A separate tool server publishing database/payout functions (<code>get_deductible_remaining</code>, <code>query_claim_history</code>) with strict Pydantic input/output shapes.</td>
+            <td>Keeps DB/payment logic out of AI prompts, enforces valid inputs, and lets multiple agents/apps reuse the same safe tools.</td>
+            <td><code>backend/mcp_server/server.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Read vs. Write Tool Split (12.2)</td>
+            <td>Separates read-only lookup tools (<code>read_tools.py</code>) from money-paying tools (<code>disburse_claim</code> in <code>write_tools.py</code>) with separate permissions and pay-once idempotency.</td>
+            <td>Least-privilege safety: a read-only lookup step literally cannot see or trigger a money payout.</td>
+            <td><code>read_tools.py</code>, <code>write_tools.py</code> (Done)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="13">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 13 — Safe, Self-Fixing Text-to-SQL</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">Least Privilege &amp; <code>mcp_readonly</code> (13.1)</td>
+            <td>A locked-down Postgres user that can only run <code>SELECT</code> on <code>claim_history</code> and <code>deductible_remaining</code>, with a 3-second timeout.</td>
+            <td>Even if AI writes <code>DELETE</code> or <code>DROP</code>, Postgres itself blocks it with <code>permission denied</code>.</td>
+            <td><code>002_create_readonly_sql_tables.py</code>, <code>config.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term"><code>sqlglot</code> Gatekeeper (13.2)</td>
+            <td>Parses AI-written SQL before it reaches Postgres—allowing only 1 <code>SELECT</code>, approved tables, forced <code>tenant_id</code> filter, and <code>LIMIT 50</code>.</td>
+            <td>Stops multi-query attacks, reading hidden tables, or dumping huge tables before the query ever runs.</td>
+            <td><code>backend/app/services/sql/safe_text_to_sql.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Self-Fixing SQL Loop (13.3)</td>
+            <td>If <code>sqlglot</code> or Postgres rejects a query (e.g. wrong column name), sends the exact error back to the AI to fix (max 3 tries).</td>
+            <td>AI often misses an exact column name on try #1; seeing the real error fixes it automatically without infinite loops.</td>
+            <td><code>safe_text_to_sql.py</code> (Done)</td>
           </tr>
         </tbody>
       </table>

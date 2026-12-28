@@ -33,6 +33,16 @@ class Settings(BaseSettings):
         ...,
         description="PostgreSQL connection string (e.g. postgresql+asyncpg://user:pass@localhost:5432/clearclaim)",
     )
+    READONLY_DATABASE_URL: PostgresDsn | None = Field(
+        default=None,
+        description="Locked-down mcp_readonly PostgreSQL connection string for AI Text-to-SQL.",
+    )
+    TEXT_TO_SQL_TIMEOUT_MS: int = Field(
+        default=3000,
+        ge=100,
+        le=30000,
+        description="Statement timeout in milliseconds for AI read-only SQL queries.",
+    )
     OPENAI_API_KEY: SecretStr = Field(..., description="OpenAI API key")
 
     HITL_REVIEW_LIMIT: Decimal = Field(

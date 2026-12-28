@@ -15,6 +15,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    Numeric,
     String,
     Text,
     func,
@@ -98,4 +99,36 @@ class PolicyChunk(Base):
             "search_vector",
             postgresql_using="gin",
         ),
+    )
+
+
+class ClaimHistoryRecord(Base):
+    """Historical claim records readable by `mcp_readonly` for Text-to-SQL lookups."""
+
+    __tablename__ = "claim_history"
+
+    claim_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    member_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    policy_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    cpt_code: Mapped[str] = mapped_column(String(16), nullable=False)
+    service_date: Mapped[date] = mapped_column(Date, nullable=False)
+    status: Mapped[str] = mapped_column(String(32), nullable=False)
+    insurance_pay: Mapped[float] = mapped_column(Numeric(12, 2), nullable=False)
+
+
+class DeductibleRemainingRecord(Base):
+    """Member deductible & annual cap balances readable by `mcp_readonly`."""
+
+    __tablename__ = "deductible_remaining"
+
+    member_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    policy_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    remaining_starting_policy_share: Mapped[float] = mapped_column(
+        Numeric(12, 2), nullable=False
+    )
+    visit_fee: Mapped[float] = mapped_column(Numeric(12, 2), nullable=False)
+    remaining_policy_limit: Mapped[float | None] = mapped_column(
+        Numeric(12, 2), nullable=True
     )
