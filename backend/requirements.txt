@@ -12,5 +12,6 @@ langgraph>=0.2.0
 langgraph-checkpoint-postgres>=2.0.0
 mcp>=1.2.0
 sqlglot>=25.0.0
+presidio-analyzer>=2.2.0
 docling>=2.0.0
 pytest>=8.0.0

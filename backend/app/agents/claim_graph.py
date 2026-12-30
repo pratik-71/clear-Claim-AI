@@ -30,6 +30,7 @@ from app.services.payout_and_rules.check_hard_policy_rules import (
     evaluate_claim_with_hard_rules,
 )
 from app.services.retrieval.reranker import RetrievedPolicyContext
+from app.services.security.guardrails import ClaimGuardrails
 
 DEFAULT_MAX_RETRIES = 3
 
@@ -105,6 +106,7 @@ def build_claim_graph(
     clause_retriever: ClauseRetrieverFn | None = None,
     history_lookup: MemberHistoryFn | None = None,
     checkpointer: BaseCheckpointSaver[Any] | None = None,
+    guardrails: ClaimGuardrails | None = None,
     default_max_retries: int = DEFAULT_MAX_RETRIES,
 ) -> Any:
     """Compile the LangGraph workflow with code-controlled branching and retry caps (`11.2`)."""
@@ -114,6 +116,7 @@ def build_claim_graph(
     active_extractor = extractor or ClaimBillExtractor()
     active_retriever = clause_retriever or _default_clause_retriever
     active_history_lookup = history_lookup or _default_history_lookup
+    active_guardrails = guardrails or ClaimGuardrails()
 
     async def retrieve_clauses(state: ClaimGraphState) -> dict[str, Any]:
         """Step 1: Retrieve relevant policy sections & citations (Phase 8)."""
@@ -133,12 +136,25 @@ def build_claim_graph(
         }
 
     async def extract_items(state: ClaimGraphState) -> dict[str, Any]:
-        """Step 2: Route model (4.1) and extract structured CPT claim data with retry tracking."""
+        """Step 2: Run input guardrail, route model (4.1), and extract CPT claim data."""
         raw_text = state["raw_user_bill_text"]
+        input_check = active_guardrails.check_input(raw_text)
+        steps = [*state.get("steps_completed", []), "extract_items"]
+        if not input_check.allowed:
+            quarantined = active_guardrails.build_quarantined_result(
+                claim_id="QUARANTINED",
+                reason=input_check.reason or "Suspicious input detected.",
+            )
+            return {
+                "payout_result": quarantined,
+                "requires_human_approval": True,
+                "error": input_check.reason,
+                "steps_completed": steps,
+            }
+
         is_appeal = bool(state.get("is_appeal", False))
         has_complex_dispute = bool(state.get("has_complex_dispute", False))
         current_retries = int(state.get("retry_count", 0))
-        steps = [*state.get("steps_completed", []), "extract_items"]
 
         model_decision = choose_openai_model_for_claim(
             raw_user_bill_text=raw_text,
@@ -152,6 +168,18 @@ def build_claim_graph(
                 is_appeal=is_appeal,
                 has_complex_dispute=has_complex_dispute,
             )
+            output_check = active_guardrails.check_output(extracted)
+            if not output_check.allowed:
+                quarantined = active_guardrails.build_quarantined_result(
+                    claim_id=extracted.claim_id,
+                    reason=output_check.reason or "Unsafe AI output detected.",
+                )
+                return {
+                    "payout_result": quarantined,
+                    "requires_human_approval": True,
+                    "error": output_check.reason,
+                    "steps_completed": steps,
+                }
             return {
                 "selected_model": model_decision.model_name,
                 "model_tier": model_decision.tier,
@@ -171,7 +199,9 @@ def build_claim_graph(
     def route_after_extract(
         state: ClaimGraphState,
     ) -> Literal["query_history", "extract_items", "finalize"]:
-        """Code-controlled branch: proceed on success, retry up to max_retries, or stop cleanly."""
+        """Code-controlled branch: quarantine stops immediately, success proceeds, errors retry max 3."""
+        if "payout_result" in state and state["payout_result"].status == "blocked_suspicious":
+            return "finalize"
         if "extracted_claim" in state and state.get("error") is None:
             return "query_history"
         max_retries = int(state.get("max_retries", default_max_retries))

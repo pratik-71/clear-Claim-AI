@@ -1,0 +1,14 @@
+models:
+  - type: main
+    engine: openai
+    model: gpt-4o-mini
+
+rails:
+  input:
+    flows:
+      - check prompt injection
+      - check policy override attempts
+  output:
+    flows:
+      - check system prompt leakage
+      - check policy grounding
