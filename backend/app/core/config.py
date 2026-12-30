@@ -69,6 +69,10 @@ class Settings(BaseSettings):
         default="HS256",
         description="JWT signing algorithm",
     )
+    REDIS_URL: str = Field(
+        default="redis://localhost:6379/0",
+        description="Redis connection URL for semantic cache and per-tenant rate limits",
+    )
 
     @field_validator("OPENAI_API_KEY")
     @classmethod

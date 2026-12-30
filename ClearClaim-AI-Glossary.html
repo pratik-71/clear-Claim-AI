@@ -221,12 +221,12 @@
     <div class="header-inner">
       <div>
         <h1>ClearClaim AI — Terms &amp; Concepts Glossary</h1>
-        <div class="subtitle">Updated through Phase 18 (JWT RBAC + Postgres RLS) · Simple English reference</div>
+        <div class="subtitle">Updated through Phase 19 (Redis Cache &amp; Rate Limits) · Simple English reference</div>
       </div>
       <div class="controls">
-        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, RBAC, RLS)..." />
+        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, Redis, 429)..." />
         <select id="phaseFilter">
-          <option value="all">All Phases (1–18)</option>
+          <option value="all">All Phases (1–19)</option>
           <option value="1">Phase 1 — Setup &amp; Config</option>
           <option value="2">Phase 2 — Data Shapes (Pydantic + Zod)</option>
           <option value="3">Phase 3 — Exact Money &amp; Rules</option>
@@ -245,6 +245,7 @@
           <option value="16">Phase 16 — Hide Patient Info (Presidio)</option>
           <option value="17">Phase 17 — Block Prompt Attacks (NeMo Guardrails)</option>
           <option value="18">Phase 18 — User Roles &amp; Tenant Isolation (RBAC + RLS)</option>
+          <option value="19">Phase 19 — Redis Semantic Cache &amp; Rate Limits</option>
         </select>
       </div>
     </div>
@@ -888,6 +889,36 @@ flowchart TD
             <td>Filters HNSW vector + GIN keyword searches by <code>tenant_id</code> with automated leak tests.</td>
             <td>Prevents Company A's AI search from ever retrieving Company B's confidential policy rules.</td>
             <td><code>hybrid_search.py</code>, <code>test_security_rbac_rls.py</code> (Done)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="19">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 19 — Speed Up Repeated Lookups &amp; Control Costs (Redis)</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">Semantic Policy Cache (19.1)</td>
+            <td>Redis cache storing repeated policy lookups scoped by <code>(tenant_id, policy_id, policy_version)</code>, matching questions with cosine similarity <code>&ge; 0.96</code>.</td>
+            <td>Cuts AI costs and returns repeated policy rules in milliseconds without ever caching claim-specific math.</td>
+            <td><code>backend/app/services/cache/semantic_cache.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Cache Invalidation / Version Bump (19.2)</td>
+            <td>Bumping <code>policy_version</code> and deleting old Redis keys whenever a policy PDF updates.</td>
+            <td>Guarantees old cached rules are never used after an exclusion or fee limit changes.</td>
+            <td><code>semantic_cache.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Per-Tenant Rate Limit &amp; HTTP 429 (19.3)</td>
+            <td>Redis counters tracking requests/min and tokens/hour per <code>tenant_id</code>, returning <code>429 Too Many Requests</code> if over budget.</td>
+            <td>Stops one noisy customer from burning your OpenAI budget or slowing down other customers.</td>
+            <td><code>backend/app/services/cache/rate_limiter.py</code>, <code>claim_audit.py</code> (Done)</td>
           </tr>
         </tbody>
       </table>

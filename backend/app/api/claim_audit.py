@@ -26,6 +26,7 @@ from app.schemas.llm_response_validation_schemas.claim_result_schema import (
     ClaimPayoutResult,
 )
 from app.schemas.llm_schemas.claim_extract_schema import ExtractedClaimPacket
+from app.services.cache.rate_limiter import TenantRateLimiter
 from app.services.llm.extract_details_from_claim import ClaimBillExtractor
 from mcp_server.write_tools import AuditLogEntry, create_write_mcp_server
 
@@ -104,6 +105,7 @@ class AuditWorkflowRuntime:
     extractor: ClaimBillExtractor | None = None
     clause_retriever: ClauseRetrieverFn | None = None
     history_lookup: MemberHistoryFn | None = None
+    rate_limiter: TenantRateLimiter = field(default_factory=TenantRateLimiter)
 
     def build_graph(self) -> Any:
         return build_claim_graph(
@@ -177,6 +179,11 @@ async def adjudicate_claim_workflow(
     runtime: Annotated[AuditWorkflowRuntime, Depends(get_audit_runtime)],
 ) -> ClaimAuditDetail:
     """Run claim through LangGraph; pause at `hitl_gate` with $0 paid if human review is needed."""
+    estimated_tokens = max(1, len(request.raw_user_bill_text) // 4)
+    await runtime.rate_limiter.check_and_consume(
+        tenant_id=current_user.tenant_id,
+        estimated_tokens=estimated_tokens,
+    )
     graph = runtime.build_graph()
     # First run without thread_id? No — we extract claim_id deterministically via initial invoke on a temp thread or extract first.
     # Run initial graph using a temporary thread_id, then mirror snapshot if needed; simpler: extract claim_id via ainvoke with policy/bill.
