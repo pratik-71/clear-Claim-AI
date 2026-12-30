@@ -48,17 +48,21 @@ def build_vector_search_query(
     query_embedding: list[float],
     policy_id: str,
     limit: int = DEFAULT_TOP_K,
+    tenant_id: str | None = None,
 ) -> Select[tuple[PolicyChunk, float]]:
     """Build SQLAlchemy query for top-K cosine similarity matches using HNSW."""
     distance_expr = PolicyChunk.embedding.cosine_distance(query_embedding).label(
         "cosine_distance"
     )
+    conditions = [
+        PolicyChunk.policy_id == policy_id,
+        PolicyChunk.embedding.is_not(None),
+    ]
+    if tenant_id is not None:
+        conditions.append(PolicyChunk.tenant_id == tenant_id)
     return (
         select(PolicyChunk, distance_expr)
-        .where(
-            PolicyChunk.policy_id == policy_id,
-            PolicyChunk.embedding.is_not(None),
-        )
+        .where(*conditions)
         .order_by(distance_expr.asc())
         .limit(limit)
     )
@@ -68,18 +72,22 @@ def build_keyword_search_query(
     query_text: str,
     policy_id: str,
     limit: int = DEFAULT_TOP_K,
+    tenant_id: str | None = None,
 ) -> Select[tuple[PolicyChunk, float]]:
     """Build SQLAlchemy query for top-K full-text matches using GIN `search_vector`."""
     ts_query = func.websearch_to_tsquery("english", query_text)
     rank_expr = func.ts_rank_cd(PolicyChunk.search_vector, ts_query).label(
         "keyword_rank"
     )
+    conditions = [
+        PolicyChunk.policy_id == policy_id,
+        PolicyChunk.search_vector.op("@@")(ts_query),
+    ]
+    if tenant_id is not None:
+        conditions.append(PolicyChunk.tenant_id == tenant_id)
     return (
         select(PolicyChunk, rank_expr)
-        .where(
-            PolicyChunk.policy_id == policy_id,
-            PolicyChunk.search_vector.op("@@")(ts_query),
-        )
+        .where(*conditions)
         .order_by(rank_expr.desc())
         .limit(limit)
     )
@@ -90,6 +98,7 @@ async def search_vector_top_k(
     query_embedding: list[float],
     policy_id: str,
     limit: int = DEFAULT_TOP_K,
+    tenant_id: str | None = None,
 ) -> list[SearchMatch]:
     """Fetch top-K meaning matches from Postgres `policy_chunks`."""
     if not query_embedding:
@@ -99,6 +108,7 @@ async def search_vector_top_k(
         query_embedding=query_embedding,
         policy_id=policy_id,
         limit=limit,
+        tenant_id=tenant_id,
     )
     rows = (await session.execute(stmt)).all()
 
@@ -127,6 +137,7 @@ async def search_keyword_top_k(
     query_text: str,
     policy_id: str,
     limit: int = DEFAULT_TOP_K,
+    tenant_id: str | None = None,
 ) -> list[SearchMatch]:
     """Fetch top-K exact word / CPT code matches from Postgres `policy_chunks`."""
     cleaned_query = query_text.strip()
@@ -137,6 +148,7 @@ async def search_keyword_top_k(
         query_text=cleaned_query,
         policy_id=policy_id,
         limit=limit,
+        tenant_id=tenant_id,
     )
     rows = (await session.execute(stmt)).all()
 
@@ -164,6 +176,7 @@ async def run_hybrid_search(
     query_text: str,
     policy_id: str,
     *,
+    tenant_id: str | None = None,
     embedder: BatchPolicyEmbedder | None = None,
     query_embedding: list[float] | None = None,
     top_k: int = DEFAULT_TOP_K,
@@ -183,12 +196,14 @@ async def run_hybrid_search(
         query_embedding=query_embedding,
         policy_id=policy_id,
         limit=top_k,
+        tenant_id=tenant_id,
     )
     keyword_matches = await search_keyword_top_k(
         session=session,
         query_text=cleaned_query,
         policy_id=policy_id,
         limit=top_k,
+        tenant_id=tenant_id,
     )
 
     return HybridSearchResults(

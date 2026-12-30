@@ -61,6 +61,14 @@ class Settings(BaseSettings):
         default="https://cloud.langfuse.com",
         description="Langfuse server URL",
     )
+    JWT_SECRET_KEY: SecretStr = Field(
+        default=SecretStr("clearclaim-dev-jwt-secret-key-min-32-bytes"),
+        description="HMAC secret used to verify JWT login tokens",
+    )
+    JWT_ALGORITHM: str = Field(
+        default="HS256",
+        description="JWT signing algorithm",
+    )
 
     @field_validator("OPENAI_API_KEY")
     @classmethod

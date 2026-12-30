@@ -36,6 +36,9 @@ class PolicyParent(Base):
     __tablename__ = "policy_parents"
 
     parent_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(
+        String(64), nullable=False, server_default="default", index=True
+    )
     policy_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
     section_title: Mapped[str] = mapped_column(String(255), nullable=False)
     page_start: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -59,6 +62,9 @@ class PolicyChunk(Base):
     __tablename__ = "policy_chunks"
 
     chunk_id: Mapped[str] = mapped_column(String(160), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(
+        String(64), nullable=False, server_default="default", index=True
+    )
     parent_id: Mapped[str] = mapped_column(
         String(128),
         ForeignKey("policy_parents.parent_id", ondelete="CASCADE"),
@@ -141,6 +147,9 @@ class PayoutDisbursement(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     claim_id: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    tenant_id: Mapped[str] = mapped_column(
+        String(64), nullable=False, server_default="default", index=True
+    )
     member_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
     amount: Mapped[float] = mapped_column(Numeric(12, 2), nullable=False)
     adjuster_id: Mapped[str] = mapped_column(String(64), nullable=False)
@@ -159,6 +168,9 @@ class PayoutAuditLog(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     claim_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    tenant_id: Mapped[str] = mapped_column(
+        String(64), nullable=False, server_default="default", index=True
+    )
     action: Mapped[str] = mapped_column(String(64), nullable=False)
     amount: Mapped[float] = mapped_column(Numeric(12, 2), nullable=False)
     adjuster_id: Mapped[str] = mapped_column(String(64), nullable=False)
@@ -175,6 +187,9 @@ class PiiTokenVaultEntry(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     vault_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    tenant_id: Mapped[str] = mapped_column(
+        String(64), nullable=False, server_default="default", index=True
+    )
     placeholder: Mapped[str] = mapped_column(String(64), nullable=False)
     entity_type: Mapped[str] = mapped_column(String(32), nullable=False)
     original_value: Mapped[str] = mapped_column(Text, nullable=False)

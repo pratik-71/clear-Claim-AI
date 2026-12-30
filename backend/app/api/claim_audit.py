@@ -21,6 +21,7 @@ from app.agents.claim_graph import (
     build_claim_graph,
     build_claim_thread_config,
 )
+from app.core.auth import AuthenticatedUser, get_current_user, require_roles
 from app.schemas.llm_response_validation_schemas.claim_result_schema import (
     ClaimPayoutResult,
 )
@@ -65,6 +66,7 @@ class ClaimAuditDetail(BaseModel):
     """Side-by-side proof and payout state rendered on `/audit/[claimId]`."""
 
     claim_id: str
+    tenant_id: str = "default"
     version: int
     paused: bool
     disbursed_amount: Decimal
@@ -79,6 +81,7 @@ class ClaimAuditDetail(BaseModel):
 @dataclass
 class _StoredClaimReview:
     claim_id: str
+    tenant_id: str
     version: int
     paused: bool
     disbursed_amount: Decimal
@@ -154,6 +157,7 @@ def get_audit_runtime() -> AuditWorkflowRuntime:
 def _to_audit_detail(record: _StoredClaimReview) -> ClaimAuditDetail:
     return ClaimAuditDetail(
         claim_id=record.claim_id,
+        tenant_id=record.tenant_id,
         version=record.version,
         paused=record.paused,
         disbursed_amount=record.disbursed_amount,
@@ -169,6 +173,7 @@ def _to_audit_detail(record: _StoredClaimReview) -> ClaimAuditDetail:
 @router.post("/adjudicate", response_model=ClaimAuditDetail)
 async def adjudicate_claim_workflow(
     request: AdjudicateClaimRequest,
+    current_user: Annotated[AuthenticatedUser, Depends(get_current_user)],
     runtime: Annotated[AuditWorkflowRuntime, Depends(get_audit_runtime)],
 ) -> ClaimAuditDetail:
     """Run claim through LangGraph; pause at `hitl_gate` with $0 paid if human review is needed."""
@@ -228,6 +233,7 @@ async def adjudicate_claim_workflow(
 
     record = _StoredClaimReview(
         claim_id=claim_id,
+        tenant_id=current_user.tenant_id,
         version=1,
         paused=is_paused,
         disbursed_amount=disbursed_amount,
@@ -248,11 +254,17 @@ async def adjudicate_claim_workflow(
 
 @router.get("/audit", response_model=list[ClaimAuditDetail])
 async def list_audit_claims(
+    current_user: Annotated[AuthenticatedUser, Depends(get_current_user)],
     runtime: Annotated[AuditWorkflowRuntime, Depends(get_audit_runtime)],
 ) -> list[ClaimAuditDetail]:
-    """List all claims in the audit queue (paused claims first)."""
+    """List all claims in the caller's tenant audit queue (paused claims first)."""
+    tenant_claims = [
+        item
+        for item in runtime.reviews.values()
+        if item.tenant_id == current_user.tenant_id
+    ]
     ordered = sorted(
-        runtime.reviews.values(),
+        tenant_claims,
         key=lambda item: (not item.paused, item.claim_id),
     )
     return [_to_audit_detail(item) for item in ordered]
@@ -261,11 +273,12 @@ async def list_audit_claims(
 @router.get("/{claim_id}/audit", response_model=ClaimAuditDetail)
 async def get_claim_audit_detail(
     claim_id: str,
+    current_user: Annotated[AuthenticatedUser, Depends(get_current_user)],
     runtime: Annotated[AuditWorkflowRuntime, Depends(get_audit_runtime)],
 ) -> ClaimAuditDetail:
-    """Return full side-by-side proof for `/audit/[claimId]`."""
+    """Return full side-by-side proof for `/audit/[claimId]` (tenant-isolated)."""
     record = runtime.reviews.get(claim_id)
-    if record is None:
+    if record is None or record.tenant_id != current_user.tenant_id:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Claim '{claim_id}' not found in audit queue.",
@@ -277,11 +290,14 @@ async def get_claim_audit_detail(
 async def resume_claim_review(
     claim_id: str,
     request: ResumeClaimRequest,
+    current_user: Annotated[
+        AuthenticatedUser, Depends(require_roles("senior_auditor", "admin"))
+    ],
     runtime: Annotated[AuditWorkflowRuntime, Depends(get_audit_runtime)],
 ) -> ClaimAuditDetail:
-    """Wake paused LangGraph workflow with `Command(resume=...)` and guard against stale edits (HTTP 409)."""
+    """Wake paused LangGraph workflow (Senior Auditor/Admin only, tenant-isolated, HTTP 409 lock)."""
     record = runtime.reviews.get(claim_id)
-    if record is None:
+    if record is None or record.tenant_id != current_user.tenant_id:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Claim '{claim_id}' not found in audit queue.",

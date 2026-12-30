@@ -221,12 +221,12 @@
     <div class="header-inner">
       <div>
         <h1>ClearClaim AI — Terms &amp; Concepts Glossary</h1>
-        <div class="subtitle">Updated through Phase 17 (NeMo Guardrails) · Simple English reference</div>
+        <div class="subtitle">Updated through Phase 18 (JWT RBAC + Postgres RLS) · Simple English reference</div>
       </div>
       <div class="controls">
-        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, Presidio, Guardrails)..." />
+        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, RBAC, RLS)..." />
         <select id="phaseFilter">
-          <option value="all">All Phases (1–17)</option>
+          <option value="all">All Phases (1–18)</option>
           <option value="1">Phase 1 — Setup &amp; Config</option>
           <option value="2">Phase 2 — Data Shapes (Pydantic + Zod)</option>
           <option value="3">Phase 3 — Exact Money &amp; Rules</option>
@@ -244,6 +244,7 @@
           <option value="15">Phase 15 — Auditor Review Screen &amp; Resume</option>
           <option value="16">Phase 16 — Hide Patient Info (Presidio)</option>
           <option value="17">Phase 17 — Block Prompt Attacks (NeMo Guardrails)</option>
+          <option value="18">Phase 18 — User Roles &amp; Tenant Isolation (RBAC + RLS)</option>
         </select>
       </div>
     </div>
@@ -857,6 +858,36 @@ flowchart TD
             <td>Freezes any suspicious claim into <code>blocked_suspicious</code> with <code>$0.00</code> paid and <code>needs_human_review = True</code>, verified by 10 attack tests.</td>
             <td>Ensures attacks fail safely into human review instead of slipping through or crashing.</td>
             <td><code>claim_graph.py</code>, <code>test_guardrails.py</code> (Done)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="18">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 18 — User Roles &amp; Tenant Isolation (RBAC + Postgres RLS)</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">JWT &amp; RBAC (18.1)</td>
+            <td>Signed login tokens carrying <code>user_id</code>, <code>tenant_id</code>, and <code>role</code> (<code>adjuster</code>, <code>senior_auditor</code>, <code>admin</code>), blocking adjusters from approving &gt;$2,500 claims (<code>403 Forbidden</code>).</td>
+            <td>Hiding buttons in the frontend isn't security—FastAPI must verify roles on every API call.</td>
+            <td><code>backend/app/core/auth.py</code>, <code>claim_audit.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Postgres RLS (18.2)</td>
+            <td><strong>Row-Level Security</strong>—Postgres rule checking <code>tenant_id = current_setting('app.current_tenant')</code> inside every DB transaction.</td>
+            <td>Even if a SQL query forgets <code>WHERE tenant_id = ...</code>, Postgres itself blocks cross-company leaks.</td>
+            <td><code>backend/app/db/rls.py</code>, <code>005_enable_tenant_rls.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Tenant-Safe Vector Search (18.3)</td>
+            <td>Filters HNSW vector + GIN keyword searches by <code>tenant_id</code> with automated leak tests.</td>
+            <td>Prevents Company A's AI search from ever retrieving Company B's confidential policy rules.</td>
+            <td><code>hybrid_search.py</code>, <code>test_security_rbac_rls.py</code> (Done)</td>
           </tr>
         </tbody>
       </table>

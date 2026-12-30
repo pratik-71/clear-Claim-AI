@@ -29,6 +29,7 @@ from app.services.observability.langfuse_tracer import (
 from app.services.payout_and_rules.check_hard_policy_rules import (
     evaluate_claim_with_hard_rules,
 )
+from app.services.security.guardrails import ClaimGuardrails
 
 logger = logging.getLogger(__name__)
 
@@ -119,6 +120,24 @@ async def adjudicate_claim_stream(
                     "ttft_ms": ttft_ms,
                 },
             )
+
+            guardrails = ClaimGuardrails()
+            input_check = guardrails.check_input(request.raw_user_bill_text)
+            if not input_check.allowed:
+                quarantined = guardrails.build_quarantined_result(
+                    claim_id="QUARANTINED",
+                    reason=input_check.reason or "Suspicious input detected.",
+                )
+                total_duration_ms = round((time.perf_counter() - stream_start) * 1000, 2)
+                yield format_sse_event(
+                    "decision_card",
+                    {
+                        "step": "decision_card",
+                        "total_duration_ms": total_duration_ms,
+                        "result": quarantined.model_dump(mode="json"),
+                    },
+                )
+                return
 
             try:
                 with tracer.span(

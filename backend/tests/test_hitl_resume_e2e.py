@@ -11,6 +11,7 @@ from decimal import Decimal
 from fastapi.testclient import TestClient
 
 from app.api.claim_audit import AuditWorkflowRuntime, get_audit_runtime
+from app.core.auth import create_access_token
 from app.main import app
 from app.schemas.llm_schemas.claim_extract_schema import (
     ClaimLineItem,
@@ -85,10 +86,19 @@ def test_full_pause_and_resume_flow_for_3200_claim() -> None:
 
     try:
         client = TestClient(app)
+        adjuster_token = create_access_token(
+            user_id="adj-1", tenant_id="acme-health", role="adjuster"
+        )
+        auditor_token = create_access_token(
+            user_id="aud-jane", tenant_id="acme-health", role="senior_auditor"
+        )
+        adjuster_headers = {"Authorization": f"Bearer {adjuster_token}"}
+        auditor_headers = {"Authorization": f"Bearer {auditor_token}"}
 
         # 1. Submit $3,200 claim -> must pause at hitl_gate with $0 paid
         adjudicate_res = client.post(
             "/api/claims/adjudicate",
+            headers=adjuster_headers,
             json={
                 "raw_user_bill_text": "Member MEM-3200, CPT 73721 Knee MRI billed $3200.00.",
                 "policy_id": "POL-2026",
@@ -106,13 +116,16 @@ def test_full_pause_and_resume_flow_for_3200_claim() -> None:
         assert len(runtime.disbursed_ledger) == 0
 
         # 2. Auditor loads side-by-side proof
-        detail_res = client.get("/api/claims/CLM-E2E-3200/audit")
+        detail_res = client.get(
+            "/api/claims/CLM-E2E-3200/audit", headers=auditor_headers
+        )
         assert detail_res.status_code == 200
         assert detail_res.json()["payout_result"]["matched_policy_rules"][0]["page_number"] == 14
 
         # 3. Senior Auditor approves -> wakes LangGraph & releases exactly 1 payout ($3,100.00)
         resume_res = client.post(
             "/api/claims/CLM-E2E-3200/resume",
+            headers=auditor_headers,
             json={
                 "decision": "approved",
                 "auditor_id": "auditor_jane",
@@ -131,6 +144,7 @@ def test_full_pause_and_resume_flow_for_3200_claim() -> None:
         # 4. Second auditor clicking with stale version=1 gets 409 Conflict & no double payout
         stale_res = client.post(
             "/api/claims/CLM-E2E-3200/resume",
+            headers=auditor_headers,
             json={
                 "decision": "denied",
                 "auditor_id": "auditor_bob",
