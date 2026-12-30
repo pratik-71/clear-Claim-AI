@@ -1,4 +1,4 @@
-name: ClearClaim AI Quality Gate
+name: ClearClaim AI Full CI Quality Gate
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
       - name: Install backend dependencies
         run: pip install -r requirements.txt
 
-      - name: Run unit and integration tests
+      - name: Run unit, security (PII, Guardrails, RBAC/RLS), and integration tests
         env:
           DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/test_db
           OPENAI_API_KEY: sk-test-ci-offline
@@ -32,3 +32,26 @@ jobs:
           DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/test_db
           OPENAI_API_KEY: sk-test-ci-offline
         run: python -m evals.run_golden_eval --min-pass-rate 0.90
+
+  frontend-checks:
+    runs-on: ubuntu-latest
+    working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: ESLint check
+        run: npm run lint
+
+      - name: Next.js production build
+        run: npm run build

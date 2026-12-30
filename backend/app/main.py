@@ -22,3 +22,13 @@ app.add_middleware(
 )
 app.include_router(progress_loader_router)
 app.include_router(claim_audit_router)
+
+
+@app.get("/health", tags=["system"])
+async def health_check() -> dict[str, str]:
+    """Liveness endpoint used by Docker, load tests, and monitoring."""
+    return {
+        "status": "ok",
+        "app": settings.APP_NAME,
+        "environment": settings.ENVIRONMENT,
+    }

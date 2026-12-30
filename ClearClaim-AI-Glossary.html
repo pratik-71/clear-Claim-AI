@@ -221,12 +221,12 @@
     <div class="header-inner">
       <div>
         <h1>ClearClaim AI — Terms &amp; Concepts Glossary</h1>
-        <div class="subtitle">Updated through Phase 19 (Redis Cache &amp; Rate Limits) · Simple English reference</div>
+        <div class="subtitle">All 20 Phases Complete! · Simple English reference &amp; Architecture Map</div>
       </div>
       <div class="controls">
-        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, Redis, 429)..." />
+        <input type="search" id="searchBox" placeholder="Search term (e.g. Docling, Redis, CI Gate)..." />
         <select id="phaseFilter">
-          <option value="all">All Phases (1–19)</option>
+          <option value="all">All Phases (1–20)</option>
           <option value="1">Phase 1 — Setup &amp; Config</option>
           <option value="2">Phase 2 — Data Shapes (Pydantic + Zod)</option>
           <option value="3">Phase 3 — Exact Money &amp; Rules</option>
@@ -246,6 +246,7 @@
           <option value="17">Phase 17 — Block Prompt Attacks (NeMo Guardrails)</option>
           <option value="18">Phase 18 — User Roles &amp; Tenant Isolation (RBAC + RLS)</option>
           <option value="19">Phase 19 — Redis Semantic Cache &amp; Rate Limits</option>
+          <option value="20">Phase 20 — CI Gate, Load Test &amp; Handover</option>
         </select>
       </div>
     </div>
@@ -919,6 +920,36 @@ flowchart TD
             <td>Redis counters tracking requests/min and tokens/hour per <code>tenant_id</code>, returning <code>429 Too Many Requests</code> if over budget.</td>
             <td>Stops one noisy customer from burning your OpenAI budget or slowing down other customers.</td>
             <td><code>backend/app/services/cache/rate_limiter.py</code>, <code>claim_audit.py</code> (Done)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-card" data-phase="20">
+      <div class="phase-head">
+        <h2 class="phase-title">Phase 20 — Final Checks, Load Testing &amp; Launch Handover</h2>
+        <span class="badge">Done</span>
+      </div>
+      <table>
+        <thead><tr><th>Term</th><th>Simple Explanation</th><th>Why We Use It</th><th>Where in Code</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="term">All-in-One CI Check (20.1)</td>
+            <td>GitHub Actions pipeline running backend <code>pytest</code>, 50-claim golden evals (<code>&ge;90%</code>), and frontend TypeScript/ESLint/build together.</td>
+            <td>Prevents UI, prompt, or rule edits from quietly breaking math or security.</td>
+            <td><code>.github/workflows/ci-evals.yml</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Load Test &amp; <code>/health</code> (20.2)</td>
+            <td>Concurrent SSE burst test verifying <code>0</code> failures and <code>p95 TTFT &lt; 500ms</code>, plus <code>GET /health</code> liveness check.</td>
+            <td>Proves the streaming endpoint holds up under concurrent traffic before launch.</td>
+            <td><code>backend/evals/load_test.py</code>, <code>main.py</code> (Done)</td>
+          </tr>
+          <tr>
+            <td class="term">Architecture, Runbook &amp; Demo (20.3)</td>
+            <td>Clear operational guides (<code>ARCHITECTURE.md</code>, <code>RUNBOOK.md</code>, <code>DEMO_SCRIPT.md</code>) for engineering handover and live demos.</td>
+            <td>Lets any engineer operate, debug, and demo the platform confidently.</td>
+            <td><code>ARCHITECTURE.md</code>, <code>RUNBOOK.md</code>, <code>DEMO_SCRIPT.md</code> (Done)</td>
           </tr>
         </tbody>
       </table>
